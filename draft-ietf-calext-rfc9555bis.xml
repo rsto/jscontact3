@@ -493,43 +493,18 @@ TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
                 <td align="left"/>
               </tr>
               <tr>
+                <td align="left">room</td>
+                <td align="left">room</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
                 <td align="left">apartment</td>
                 <td align="left">apartment</td>
                 <td>Defined in <xref target="RFC9554"/>.</td>
               </tr>
               <tr>
-                <td align="left">block</td>
-                <td align="left">block</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
-                <td align="left">building</td>
-                <td align="left">building</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
-                <td align="left">direction</td>
-                <td align="left">direction</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
-                <td align="left">district</td>
-                <td align="left">district</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
                 <td align="left">floor</td>
                 <td align="left">floor</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
-                <td align="left">landmark</td>
-                <td align="left">landmark</td>
-                <td>Defined in <xref target="RFC9554"/>.</td>
-              </tr>
-              <tr>
-                <td align="left">room</td>
-                <td align="left">room</td>
                 <td>Defined in <xref target="RFC9554"/>.</td>
               </tr>
               <tr>
@@ -538,8 +513,38 @@ TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
                 <td>Defined in <xref target="RFC9554"/>.</td>
               </tr>
               <tr>
+                <td align="left">street name</td>
+                <td align="left">name</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
+                <td align="left">building</td>
+                <td align="left">building</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
+                <td align="left">block</td>
+                <td align="left">block</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
                 <td align="left">subdistrict</td>
                 <td align="left">subdistrict</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
+                <td align="left">district</td>
+                <td align="left">district</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
+                <td align="left">landmark</td>
+                <td align="left">landmark</td>
+                <td>Defined in <xref target="RFC9554"/>.</td>
+              </tr>
+              <tr>
+                <td align="left">direction</td>
+                <td align="left">direction</td>
                 <td>Defined in <xref target="RFC9554"/>.</td>
               </tr>
             </tbody>
@@ -1745,7 +1750,7 @@ item1.X-ABLabel:foo
             </tr>
             <tr>
               <td align="left">name</td>
-              <td align="left">street address</td>
+              <td align="left">street name</td>
               <td align="left"><xref target="vcard-prop-adr"/>, and remarks below</td>
             </tr>
             <tr>
