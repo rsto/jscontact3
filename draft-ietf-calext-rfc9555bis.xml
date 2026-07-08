@@ -225,7 +225,7 @@ item1.X-ABLabel:Test
 "phones": {
   "p1": {
     "number": "tel:+1-555-555-5555",
-    "label": "test"
+    "label": "Test"
   }
 },
 "vCard": {
@@ -3492,13 +3492,13 @@ JSPROP;JSPTR="example.com:foo":{"bar":1234}
                 <sourcecode type="json"><![CDATA[
 "phones": {
   "phone1": {
-    "number": "tel:+33-01-23-45-67",
+    "number": "+33-01-23-45-67",
     "example.com:foo/bar": "tux hux"
   }
 }
 ]]></sourcecode>
                 <sourcecode type="vcard"><![CDATA[
-TEL;PROP-ID=phone1:tel:+33-01-23-45-67
+TEL;PROP-ID=phone1:+33-01-23-45-67
 JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
  "tux hux"
 ]]></sourcecode>
