@@ -785,7 +785,7 @@ EMAIL;PREF=1:jane_doe@example.com
             <sourcecode type="vcard"><![CDATA[
 DEATHDATE:19960415
 DEATHPLACE:
- 5 Court Street\nNew England, ND 58647\nU.S.A.
+ 5 Court Street\nNew England\, ND 58647\nU.S.A.
 ]]></sourcecode>
             <sourcecode type="json"><![CDATA[
 "anniversaries": {
@@ -1242,7 +1242,7 @@ NICKNAME:Johnny
             <name>NOTE Conversion Example</name>
             <sourcecode type="vcard"><![CDATA[
 NOTE;CREATED=20221123T150132Z;AUTHOR-NAME="John":
-  Office hours are from 0800 to 1715 EST\, Mon-Fri.
+ Office hours are from 0800 to 1715 EST\, Mon-Fri.
 ]]></sourcecode>
             <sourcecode type="json"><![CDATA[
 "notes": {
