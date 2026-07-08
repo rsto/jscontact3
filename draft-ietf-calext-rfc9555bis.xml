@@ -3498,7 +3498,7 @@ JSPROP;JSPTR="example.com:foo":{"bar":1234}
 }
 ]]></sourcecode>
                 <sourcecode type="vcard"><![CDATA[
-TEL:tel:+33-01-23-45-67
+TEL;PROP-ID=phone1:tel:+33-01-23-45-67
 JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
  "tux hux"
 ]]></sourcecode>
