@@ -3297,7 +3297,7 @@ jscomps-entry-verb = *QSAFE-CHAR ; encode special characters according to RFC 68
               <t>The following example demonstrates the use of positional entries for the name "Jane Doe".  The given name is ordered before the surname.  No secondary index is required for either positional because both are zero.</t>
               <figure anchor="test-vcard-param-jscomps">
                 <name>Example of a Secondary Positional Index</name>
-                <sourcecode name="json"><![CDATA[
+                <sourcecode type="json"><![CDATA[
 "name": {
   "components": [
     { "kind": "given", "value": "Jane" },
@@ -3314,7 +3314,7 @@ FN;DERIVED=TRUE:Jane Doe
               <t>The following example demonstrates a secondary positional index.  The "Jr." generation marker only counts once because it occurs in both the designated generation component and the backwards-compatible honorific suffixes component.</t>
               <figure anchor="test-vcard-param-jscomps-2">
                 <name>Example of Positional Entries</name>
-                <sourcecode name="json"><![CDATA[
+                <sourcecode type="json"><![CDATA[
 "name": {
   "components": [
     { "kind": "given", "value": "John" },
@@ -3334,7 +3334,7 @@ N;JSCOMPS=";1;2;2,1;0;6;4,1":Stevenson;John;Philip,Paul;;Jr.,M.D.;;Jr.
               <t>The following example demonstrates the use of separator entries for the (shortened for brevity) address "54321 Oak St, Reston". The first entry defines the default separator to be ", ".  The second and fourth positional entries are separated with the separator value " ".  For backwards compatibility, the street address component of the ADR property contains both the street number and name, but it is not referred to in the JSCOMPS parameter and does not contribute to the count of values.</t>
               <figure anchor="test-vcard-param-jscomps-3">
                 <name>Example of Separator Entries</name>
-                <sourcecode name="json"><![CDATA[
+                <sourcecode type="json"><![CDATA[
 "addresses": {
   "a1": {
     "components": [
