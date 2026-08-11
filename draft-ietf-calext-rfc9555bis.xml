@@ -1209,7 +1209,8 @@ N;SORT-AS="Stevenson,John Philip":Stevenson;John;Philip,Paul;Dr.;Jr.,M.D.,A.C.P.
   "sortAs": {
     "surname": "Stevenson",
     "given": "John Philip"
-  }
+  },
+  "...": ""
 }
 ]]></sourcecode>
           </figure>
@@ -3301,7 +3302,8 @@ jscomps-entry-verb = *QSAFE-CHAR ; encode special characters according to RFC 68
     { "kind": "given", "value": "Jane" },
     { "kind": "surname", "value": "Doe" }
   ],
-  "isOrdered": true
+  "isOrdered": true,
+  "...": ""
 }
 ]]></sourcecode>
                 <sourcecode type="vcard"><![CDATA[
@@ -3322,7 +3324,8 @@ FN;DERIVED=TRUE:Jane Doe
     { "kind": "generation", "value": "Jr." },
     { "kind": "credential", "value": "M.D." }
   ],
-  "isOrdered": true
+  "isOrdered": true,
+  "...": ""
 }
 ]]></sourcecode>
                 <sourcecode type="vcard"><![CDATA[
