@@ -394,7 +394,7 @@ N;ALTID=1;PHONETIC=jyut;
           <t>The <xref target="RFC9554" section="4.7" sectionFormat="parens">PROP-ID parameter</xref> is deprecated. The <xref target="vcard_param_jsid">JSID</xref> parameter replaces it.</t>
           <t>The PROP-ID parameter <bcp14>MUST</bcp14> be ignored if the JSID parameter is set on the same property. If the JSID parameter is not set, implementations <bcp14>MAY</bcp14>  convert the PROP-ID parameter to the key of the JSContact object to which the vCard property converts to.</t>
           <t>The following example illustrates how to convert the PROP-ID parameter:</t>
-          <figure anchor="test_vcard_param_propid">
+          <figure anchor="example_vcard_param_propid">
             <name>PROP-ID Conversion Example</name>
             <sourcecode type="vcard"><![CDATA[
 TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
@@ -3499,7 +3499,7 @@ JSPROP;JSPTR="example.com:foo":{"bar":1234}
 }
 ]]></sourcecode>
                 <sourcecode type="vcard"><![CDATA[
-TEL;PROP-ID=phone1:+33-01-23-45-67
+TEL;JSID=phone1:+33-01-23-45-67
 JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
  "tux hux"
 ]]></sourcecode>
