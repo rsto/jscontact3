@@ -353,7 +353,7 @@ TITLE;ALTID=1;LANGUAGE=fr:Patron
           <figure anchor="test_vcard_param_phonetic">
             <name>PHONETIC Conversion Example</name>
             <sourcecode type="vcard"><![CDATA[
-LANGUAGE=zh-Hant
+LANGUAGE:zh-Hant
 N;ALTID=1;LANGUAGE=zh-Hant:孫;中山;文,逸仙;;
 N;ALTID=1;PHONETIC=jyut;
   SCRIPT=Latn;LANGUAGE=yue:syun1;zung1saan1;man4,jat6sin1;;
