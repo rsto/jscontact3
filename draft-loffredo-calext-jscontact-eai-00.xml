@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rfc [
+        <!ENTITY nbsp "&#160;">
+        <!ENTITY zwsp "&#8203;">
+        <!ENTITY nbhy "&#8209;">
+        <!ENTITY wj "&#8288;">
+        ]>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude"
+     category="std"
+     docName="draft-loffredo-calext-jscontact-eai-00"
+     ipr="trust200902"
+     submissionType="IETF"
+     updates="9553,9555,9982"
+     version="3">
+  <front>
+    <title abbrev="EAI in JSContact">Internationalized Email Addresses in JSContact</title>
+    <seriesInfo name="Internet-Draft" value="draft-loffredo-calext-jscontact-eai-00"/>
+    <author fullname="Mario Loffredo" initials="M." surname="Loffredo">
+      <organization>IIT-CNR/Registro.it</organization>
+      <address>
+        <postal>
+          <street>Via Moruzzi, 1</street>
+          <city>Pisa</city>
+          <code>56124</code>
+          <country>Italy</country>
+        </postal>
+        <email>mario.loffredo@iit.cnr.it</email>
+        <uri>https://www.iit.cnr.it</uri>
+      </address>
+    </author>
+    <author fullname="Robert Stepanek" initials="R." surname="Stepanek">
+      <organization>Fastmail</organization>
+      <address>
+        <postal>
+          <extaddr>PO Box 234</extaddr>
+          <street>Collins St. West</street>
+          <city>Melbourne</city>
+          <region>VIC</region>
+          <code>8007</code>
+          <country>Australia</country>
+        </postal>
+        <email>rsto@fastmailteam.com</email>
+        <uri>https://www.fastmail.com</uri>
+      </address>
+    </author>
+    <date year="2026" month="October"/>
+    <area>Applications and Real-Time</area>
+    <workgroup>Calendaring Extensions</workgroup>
+    <keyword>JSContact</keyword>
+    <keyword>EAI</keyword>
+    <keyword>SMTPUTF8</keyword>
+    <abstract>
+      <t>JSContact defines the EmailAddress object for representing an email
+      address, but its address property is restricted to the ASCII syntax of
+      an addr-spec in RFC 5322.  This document defines JSContact version 3.0
+      and extends that property to support internationalized email addresses.
+      It also describes the corresponding conversion to and from vCard.</t>
+    </abstract>
+  </front>
+
+  <middle>
+    <section anchor="intro" numbered="true" toc="include">
+      <name>Introduction</name>
+      <t><xref target="RFC9553"/> defines the EmailAddress address property as
+      an addr-spec value conforming to <xref target="RFC5322" section="3.4.1"/>.
+      That syntax does not allow non-ASCII characters in a mailbox local-part.</t>
+      <t>Internationalized Email (EAI) extends Internet mail so that Unicode
+      characters can occur in email addresses.  In particular,
+      <xref target="RFC6532" section="3.2"/> extends the RFC 5322 syntax, and
+      <xref target="RFC6531"/> defines the SMTPUTF8 extension used to transport
+      messages that require internationalized addressing.</t>
+      <t>This document defines JSContact version 3.0.  It changes the syntax
+      accepted by the EmailAddress address property so that JSContact can
+      represent both traditional ASCII addresses and internationalized email
+      addresses.  It does not require an ASCII alternate address.</t>
+    </section>
+
+    <section anchor="conventions" numbered="true" toc="include">
+      <name>Conventions and Terminology</name>
+      <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+      "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+      "OPTIONAL" in this document are to be interpreted as described in BCP 14
+      <xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when,
+      they appear in all capitals, as shown here.</t>
+      <t>The terms "ASCII address", "internationalized email address", and
+      "SMTPUTF8" are used as described in <xref target="RFC6530"/> and
+      <xref target="RFC6531"/>.</t>
+    </section>
+
+    <section anchor="version" numbered="true" toc="include">
+      <name>JSContact Version 3.0</name>
+      <t>This document redefines the syntax of the address property of an
+      EmailAddress object.  The newly accepted values can be rejected by an
+      implementation of JSContact version 2.0.  Consequently, this change is
+      backwards incompatible according to <xref target="RFC9553"
+      section="1.9"/> and requires a new major version.</t>
+      <t>This document therefore defines JSContact version "3.0".
+      Implementations that create a Card containing an internationalized
+      email address as defined in <xref target="email-address"/> <bcp14>MUST</bcp14> set the
+      Card version property to "3.0" or a later version that permits such an
+      address; consequently, versions "1.0" and "2.0" cannot be used for such a Card.</t>
+      <t>Every Card that is valid according to JSContact version 2.0 is also
+      valid according to version 3.0.  Existing data therefore does not need
+      to be migrated merely because version 3.0 has been defined.</t>
+      <t>Except for the change defined in this document, all JSContact version
+      2.0 definitions remain unchanged.</t>
+    </section>
+
+    <section anchor="email-address" numbered="true" toc="include">
+      <name>Redefined EmailAddress address Property</name>
+      <t>This section replaces the definition of the address property in
+      <xref target="RFC9553" section="2.3.1"/>.  Its type signature and
+      mandatory status do not change.</t>
+      <t>OLD:</t>
+      <blockquote>
+        <t>address: String (mandatory).</t>
+        <t>The email address.  This <bcp14>MUST</bcp14> be an addr-spec value as defined in
+        <xref target="RFC5322" section="3.4.1"/>.</t>
+      </blockquote>
+      <t>NEW:</t>
+      <blockquote>
+        <t>address: String (mandatory).</t>
+        <t>The email address.  This <bcp14>MUST</bcp14> be an addr-spec value as defined in
+        <xref target="RFC5322" section="3.4.1"/>, using the UTF-8 syntax extensions defined
+        in <xref target="RFC6532" section="3.2"/>.</t>
+      </blockquote>
+      <t>An addr-spec containing only ASCII characters remains valid.  If an
+      addr-spec contains a non-ASCII character, it is an internationalized
+      email address and requires SMTPUTF8 when transported using SMTP, as
+      specified in <xref target="RFC6531"/>.</t>
+
+      <section anchor="domain" numbered="true" toc="include">
+        <name>Domain Names</name>
+        <t>When the domain part is a domain name containing one or more non-ASCII labels,
+        each non-ASCII label <bcp14>MUST</bcp14> be a valid U-label as defined in
+        <xref target="RFC5890"/>.  Producers <bcp14>MAY</bcp14> represent such a label in
+        U-label form or in its corresponding A-label form.  Conversion between U-label and A-label forms
+          <bcp14>MUST</bcp14> conform to <xref target="RFC5891"/>.</t>
+        <t>A producer <bcp14>MUST NOT</bcp14> alter the local-part when converting the domain
+        between U-label and A-label form.</t>
+      </section>
+
+      <section anchor="normalization" numbered="true" toc="include">
+        <name>Unicode Normalization and Comparison</name>
+        <t>Producers <bcp14>SHOULD</bcp14> use Unicode Normalization Form C (NFC) for
+        non-ASCII text in an internationalized email address, consistent with
+        <xref target="RFC6532" section="3.1"/>.</t>
+        <t>Consumers <bcp14>MUST NOT</bcp14> assume that applying Unicode normalization,
+        case mapping, or any other transformation to a local-part preserves
+        the identity of the mailbox.  Generic JSContact processors <bcp14>MUST</bcp14> treat
+        the address property as an opaque address for equality comparison
+        unless an email system with authority for that mailbox defines an
+        equivalence rule.</t>
+      </section>
+
+      <section anchor="example" numbered="true" toc="include">
+        <name>Example</name>
+        <figure>
+          <name>Card Containing an Internationalized Email Address</name>
+          <sourcecode type="json"><![CDATA[
+{
+  "@type": "Card",
+  "version": "3.0",
+  "language": "zh-Hans",
+  "name": {
+    "components": [
+      { "kind": "given", "value": "测试" },
+      { "kind": "surname", "value": "用户" }
+    ]
+  },
+  "emails": {
+    "e1": {
+      "address": "用户@例子.example"
+    }
+  }
+}
+          ]]></sourcecode>
+        </figure>
+      </section>
+    </section>
+
+    <section anchor="vcard" numbered="true" toc="include">
+      <name>Conversion from and to vCard</name>
+      <t>This section updates the EMAIL conversion rule in
+      <xref target="RFC9555" section="2.7.1"/>.</t>
+      <t>The value of a vCard EMAIL property converts without modification to
+      the address property of a JSContact EmailAddress object if that value is
+      valid for the target JSContact version.  A conversion that produces an
+      EmailAddress address containing a non-ASCII character <bcp14>MUST</bcp14> produce a
+      Card of version "3.0" or a later version that permits such an address.</t>
+      <t>The value of a JSContact EmailAddress address property converts
+      without modification to the value of a vCard EMAIL property.  vCard
+      uses UTF-8 for text values and therefore can represent an
+      internationalized email address; see <xref target="RFC6350"/>.</t>
+      <t>Conversion implementations <bcp14>MUST NOT</bcp14> synthesize, require, or substitute
+      an ASCII alternate address.  If an application separately knows such an
+      alternate address, it <bcp14>MAY</bcp14> represent both addresses as distinct email
+      entries.</t>
+    </section>
+
+    <section anchor="interop" numbered="true" toc="include">
+      <name>Implementation and Interoperability Considerations</name>
+      <t>A JSContact implementation can support version 3.0 without
+      implementing SMTP.  Such an implementation only needs to preserve and
+      validate the extended addr-spec syntax defined by this document.</t>
+      <t>An application that attempts delivery to an address containing a
+      non-ASCII character <bcp14>MUST</bcp14> use an SMTPUTF8-capable submission and transport
+      path.  It <bcp14>MUST NOT</bcp14> silently remove, transliterate, or otherwise downgrade
+      non-ASCII characters in the local-part.  Failure to find an SMTPUTF8-
+      capable path can result in nondelivery, as described in
+      <xref target="RFC6531"/>.</t>
+      <t>Version 1.0 and version 2.0 consumers can reject Cards that contain
+      addresses permitted only by version 3.0.  Applications exchanging data
+      with such consumers <bcp14>SHOULD</bcp14> negotiate or otherwise determine version
+      support before sending internationalized addresses.  An ASCII address,
+      when independently assigned to the same contact, can be exchanged as a
+      separate EmailAddress object; it is not a downgrade of the EAI address.</t>
+    </section>
+
+    <section anchor="iana" numbered="true" toc="include">
+      <name>IANA Considerations</name>
+      <section anchor="iana-version" numbered="true" toc="include">
+        <name>Update to the JSContact Version Registry</name>
+        <t>IANA is requested to add the following entry to the "JSContact
+        Version" registry in the "JSContact" registry group:</t>
+        <table>
+          <name>JSContact Version Registry</name>
+          <thead>
+            <tr><th>Major Version</th><th>Highest Minor Version</th><th>Reference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3</td><td>0</td><td>This document</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section anchor="iana-property" numbered="true" toc="include">
+        <name>Update to the JSContact Properties Registry</name>
+        <t>IANA is requested to add a reference to <xref target="email-address"/>
+        of this document to the "Reference or Description" field of the
+        address property in the EmailAddress context in the "JSContact
+        Properties" registry.</t>
+      </section>
+    </section>
+
+    <section anchor="security" numbered="true" toc="include">
+      <name>Security Considerations</name>
+      <t>The security considerations of <xref target="RFC9553" section="4"/>,
+      <xref target="RFC6530"/>, <xref target="RFC6531"/>, and
+      <xref target="RFC6532"/> apply.</t>
+      <t>Internationalized addresses increase the possibility of visually
+      confusable identifiers.  User interfaces <bcp14>SHOULD</bcp14> make potentially
+      deceptive characters or labels apparent and <bcp14>SHOULD</bcp14> provide a way to
+      inspect the exact address.  Implementations <bcp14>MUST</bcp14> preserve the complete
+      address and <bcp14>MUST NOT</bcp14> use display similarity as evidence that two
+      addresses identify the same mailbox.</t>
+      <t>Unicode normalization or case conversion of a local-part can redirect
+      delivery or associate contact data with the wrong mailbox.  The
+      requirements in <xref target="normalization"/> are intended to prevent
+      generic contact-data processors from making such transformations.</t>
+      <t>Converting a domain between U-label and A-label form can also expose
+      applications to IDNA processing and display risks.  Implementations
+      performing such conversion <bcp14>MUST</bcp14> conform to <xref target="RFC5891"/> and <bcp14>SHOULD</bcp14> apply the
+      security guidance in <xref target="RFC5890"/> and the IDNA
+      specifications referenced therein.</t>
+    </section>
+  </middle>
+
+  <back>
+    <references>
+      <name>Normative References</name>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5890.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5891.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6531.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9553.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9555.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml"/>
+    </references>
+    <references>
+      <name>Informative References</name>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6530.xml"/>
+    </references>
+  </back>
+</rfc>
