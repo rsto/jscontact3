@@ -52,8 +52,7 @@
       <t>JSContact defines the EmailAddress object for representing an email
       address, but its address property is restricted to the ASCII syntax of
       an addr-spec in RFC 5322.  This document defines JSContact version 3.0
-      and extends that property to support internationalized email addresses.
-      It also describes the corresponding conversion to and from vCard.</t>
+      and extends that property to support internationalized email addresses.</t>
     </abstract>
   </front>
 
@@ -63,9 +62,10 @@
       <t><xref target="RFC9553"/> defines the EmailAddress address property as
       an addr-spec value conforming to <xref target="RFC5322" section="3.4.1"/>.
       That syntax does not allow non-ASCII characters in a mailbox local-part.</t>
-      <t>Internationalized Email (EAI) extends Internet mail so that Unicode
-      characters can occur in email addresses.  In particular,
-      <xref target="RFC6532" section="3.2"/> extends the RFC 5322 syntax</t>
+      <t>Internationalized Email (EAI) extends Internet mail to allow UTF-8
+      characters in email addresses.  In particular,
+      <xref target="RFC6532" section="3.2"/> defines the relevant extensions
+        to the syntax specified in <xref target="RFC5322"/>.</t>
       <t>This document defines JSContact version 3.0.  It changes the syntax
       accepted by the EmailAddress address property so that JSContact can
       represent both traditional ASCII addresses and internationalized email
@@ -115,7 +115,7 @@
       <blockquote>
         <t>address: String (mandatory).</t>
         <t>The email address.  This <bcp14>MUST</bcp14> be an addr-spec value as defined in
-        <xref target="RFC5322" section="3.4.1"/>, using the UTF-8 syntax extensions defined
+        <xref target="RFC5322" section="3.4.1"/>, extended to support UTF-8 as specified
         in <xref target="RFC6532" section="3.2"/>.</t>
       </blockquote>
       <t>An addr-spec containing only ASCII characters remains valid.  If an
@@ -150,9 +150,8 @@
 
     <section anchor="interop" numbered="true" toc="include">
       <name>Implementation and Interoperability Considerations</name>
-      <t>A JSContact implementation can support version 3.0 without
-      implementing SMTP.  Such an implementation only needs to preserve and
-      validate the extended addr-spec syntax defined by this document.</t>
+      <t>A JSContact implementation supporting version 3.0 only needs to preserve
+        and validate the extended addr-spec syntax defined by this document.</t>
       <t>Version 1.0 and version 2.0 consumers can reject Cards that contain
       addresses permitted only by version 3.0.  Applications exchanging data
       with such consumers <bcp14>SHOULD</bcp14> negotiate or otherwise determine version
@@ -188,10 +187,14 @@
 
     <section anchor="security" numbered="true" toc="include">
       <name>Security Considerations</name>
-      <t>The security considerations of <xref target="RFC9553" section="4"/> and
-      <xref target="RFC6532" section="4"/> apply.</t>
-      <t>Internationalized addresses increase the possibility of visually
-      confusable identifiers.  User interfaces <bcp14>SHOULD</bcp14> make potentially
+      <t>The security considerations of <xref target="RFC9553" section="4"/> apply.</t>
+
+      <t>Allowing non-ASCII characters in email addresses increases the risk
+      that visually similar characters will be mistaken for one another.
+      This can be used to create an address that appears to a user to be
+        another address.</t>
+
+        <t>User interfaces <bcp14>SHOULD</bcp14> make potentially
       deceptive characters or labels apparent and <bcp14>SHOULD</bcp14> provide a way to
       inspect the exact address.  Implementations <bcp14>MUST</bcp14> preserve the complete
       address and <bcp14>MUST NOT</bcp14> use display similarity as evidence that two
