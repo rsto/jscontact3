@@ -3199,16 +3199,13 @@ item1.X-ABLabel:foo
               </dl>
             </dd>
           </dl>
-          <t>The example in <xref target="test_jscontact_prop_vcard"/> describes how to convert unknown vCard elements to the "vCard" property. The "X-FOO" parameter set on the FN property illustrates how to preserve an unknown vCard parameter on a property that does convert to a standard JSContact element. The "X-BAR" property and "X-BAZ" component illustrate how to convert entirely unknown vCard properties.</t>
+          <t>The example in <xref target="test_jscontact_prop_vcard"/> describes how to convert unknown vCard elements to the "vCard" property. The "X-FOO" parameter set on the FN property illustrates how to preserve an unknown vCard parameter on a property that does convert to a standard JSContact element. The "X-BAR" property illustrates how to convert entirely unknown vCard properties.</t>
           <figure anchor="test_jscontact_prop_vcard">
             <name>Converting unknown vCard elements to the vCard property</name>
             <sourcecode type="vcard"><![CDATA[
-BEGIN:VCARD
 VERSION:4.0
 FN;X-FOO=bar:test
-...
 X-BAR:bam
-...
 ]]></sourcecode>
             <sourcecode type="json"><![CDATA[
 "name": {
