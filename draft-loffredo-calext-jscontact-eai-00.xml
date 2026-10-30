@@ -70,11 +70,9 @@
       In particular,
       <xref target="RFC6532" section="3.2"/> defines the relevant extensions
         to the syntax specified in <xref target="RFC5322"/>.</t>
-      <t>This document changes the syntax accepted by the EmailAddress address
-      property so that JSContact can represent both ASCII-only addresses
-      and internationalized email addresses.  It does not require an ASCII
-      alternate address.  This document defines JSContact version 3.0, which
-      succeeds version 2.0 <xref target="RFC9982"/>.</t>
+      <t>This document extends the syntax of the EmailAddress address property
+      to allow internationalized email addresses and defines JSContact
+      version 3.0, which succeeds version 2.0 <xref target="RFC9982"/>.</t>
     </section>
 
     <section anchor="conventions" numbered="true" toc="include">
@@ -88,17 +86,16 @@
 
     <section anchor="version" numbered="true" toc="include">
       <name>JSContact Version 3.0</name>
-      <t>This document redefines the syntax of the address property of an
-      EmailAddress object.  The newly accepted values can be rejected by an
-      implementation of JSContact version 2.0 <xref target="RFC9982"/>.
-      Consequently, this change is
-      backwards incompatible according to <xref target="RFC9553"
+      <t>The values newly permitted for the address property by
+      <xref target="email-address"/> can be rejected by an implementation of
+      JSContact version 2.0 <xref target="RFC9982"/>.  Consequently, this
+      change is backwards incompatible according to <xref target="RFC9553"
       section="1.9"/> and requires a new major version.</t>
       <t>This document therefore defines JSContact version "3.0".
       Implementations that create a Card containing an internationalized
-      email address as defined in <xref target="email-address"/> <bcp14>MUST</bcp14> set the
-      Card version property to "3.0" or a later version that permits such an
-      address; consequently, versions "1.0" and "2.0" cannot be used for such a Card.</t>
+      email address as defined in <xref target="email-address"/>
+      <bcp14>MUST</bcp14> set the Card version property to "3.0" or a later
+      version that permits such an address.</t>
       <t>Every Card that is valid according to JSContact version 2.0 is also
       valid according to version 3.0.  Existing data therefore does not need
       to be migrated merely because version 3.0 has been defined.</t>
@@ -124,9 +121,8 @@
         <xref target="RFC5322" section="3.4.1"/>, extended to support UTF-8 as specified
         in <xref target="RFC6532" section="3.2"/>.</t>
       </blockquote>
-      <t>An addr-spec containing only ASCII characters remains valid.  In this
-      document, an addr-spec that contains at least one non-ASCII character
-      is called an internationalized email address.</t>
+      <t>In this document, an addr-spec that contains at least one non-ASCII
+      character is called an internationalized email address.</t>
       <t>This document does not define normalization or comparison rules for
       email addresses.  The syntax and interpretation of internationalized
       email addresses, including the representation of non-ASCII domain
@@ -162,10 +158,9 @@
 
     <section anchor="interop" numbered="true" toc="include">
       <name>Implementation and Interoperability Considerations</name>
-      <t>Every email address that is valid in JSContact version 1.0 or 2.0 is
-      also valid in version 3.0.  How to interoperate with systems that do
-      not support version 3.0 or later is specific to the protocol used to
-      exchange JSContact data and is out of scope for this document.</t>
+      <t>How to interoperate with systems that do not support version 3.0 or
+      later is specific to the protocol used to exchange JSContact data and
+      is out of scope for this document.</t>
       <t>Converting internationalized email addresses from and to vCard
       <xref target="RFC6350"/> is out of scope for this document; it is
       addressed in <xref target="I-D.ietf-calext-rfc9555bis"/>.</t>
