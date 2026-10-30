@@ -125,8 +125,9 @@
         <xref target="RFC5322" section="3.4.1"/>, extended to support UTF-8 as specified
         in <xref target="RFC6532" section="3.2"/>.</t>
       </blockquote>
-      <t>An addr-spec containing only ASCII characters remains valid.  If an
-      addr-spec contains a non-ASCII character, it is an internationalized email address.</t>
+      <t>An addr-spec containing only ASCII characters remains valid.  In this
+      document, an addr-spec that contains at least one non-ASCII character
+      is called an internationalized email address.</t>
       <t>This document does not define normalization or comparison rules for
       email addresses.  The syntax and interpretation of internationalized
       email addresses, including the representation of non-ASCII domain
