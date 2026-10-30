@@ -166,11 +166,6 @@
       also valid in version 3.0.  How to interoperate with systems that do
       not support version 3.0 or later is specific to the protocol used to
       exchange JSContact data and is out of scope for this document.</t>
-      <t>If the local-part of an internationalized email address contains only
-      ASCII characters, an implementation can represent that address in
-      ASCII-only form by converting each non-ASCII domain label from U-label
-      to A-label form as specified in <xref target="RFC5891"/>.  The
-      resulting address is valid in JSContact version 2.0.</t>
       <t>Converting internationalized email addresses from and to vCard
       <xref target="RFC6350"/> is out of scope for this document; it is
       addressed in <xref target="I-D.ietf-calext-rfc9555bis"/>.</t>
@@ -230,7 +225,6 @@
       </references>
       <references>
         <name>Informative References</name>
-        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5891.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6530.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-rfc9555bis.xml"/>
