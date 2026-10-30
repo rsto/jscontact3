@@ -54,9 +54,8 @@
       an addr-spec in RFC 5322.  This document redefines that property to
       also support internationalized email addresses, as defined in RFC 6532.
       Since such values are incompatible with JSContact version 2.0, this
-      document defines JSContact version 3.0. This
-      document updates RFC 9553.
-      </t>
+      document defines JSContact version 3.0.  This document updates
+      RFC 9553.</t>
     </abstract>
   </front>
 
@@ -231,8 +230,8 @@
       </references>
       <references>
         <name>Informative References</name>
-        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5891.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6530.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-rfc9555bis.xml"/>
       </references>
