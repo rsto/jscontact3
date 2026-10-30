@@ -65,15 +65,16 @@
       <name>Introduction</name>
       <t><xref target="RFC9553"/> defines the EmailAddress address property as
       an addr-spec value conforming to <xref target="RFC5322" section="3.4.1"/>.
-      That syntax does not allow non-ASCII characters in a mailbox local-part.</t>
-      <t>Internationalized Email (EAI) extends Internet mail to allow UTF-8
-      characters in email addresses.  In particular,
+      That syntax does not allow non-ASCII characters in a mailbox local-part.
+      However, Email Address Internationalization (EAI) <xref target="RFC6530"/>
+      extends Internet mail to allow UTF-8 characters in email addresses.
+      In particular,
       <xref target="RFC6532" section="3.2"/> defines the relevant extensions
         to the syntax specified in <xref target="RFC5322"/>.</t>
       <t>This document changes the syntax accepted by the EmailAddress address
       property so that JSContact can represent both ASCII-only addresses
       and internationalized email addresses.  It does not require an ASCII
-      alternate address. This document defines JSContact version 3.0.</t>
+      alternate address.  This document defines JSContact version 3.0.</t>
     </section>
 
     <section anchor="conventions" numbered="true" toc="include">
@@ -206,14 +207,21 @@
 
   <back>
     <references>
-      <name>Normative References</name>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9553.xml"/>
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml"/>
+      <name>References</name>
+      <references>
+        <name>Normative References</name>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9553.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml"/>
+      </references>
+      <references>
+        <name>Informative References</name>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6530.xml"/>
+      </references>
     </references>
   </back>
 </rfc>
