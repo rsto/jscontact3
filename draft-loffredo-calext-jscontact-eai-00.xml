@@ -52,7 +52,9 @@
       <t>JSContact defines the EmailAddress object for representing an email
       address, but its address property is restricted to the ASCII syntax of
       an addr-spec in RFC 5322.  This document defines JSContact version 3.0
-      and extends that property to support internationalized email addresses.</t>
+      and extends that property to support internationalized email addresses.
+      This document updates RFC 9553.
+      </t>
     </abstract>
   </front>
 
