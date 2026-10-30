@@ -191,14 +191,12 @@
 
     <section anchor="security" numbered="true" toc="include">
       <name>Security Considerations</name>
-      <t>The security considerations of <xref target="RFC9553" section="4"/> apply.</t>
+      <t>The security considerations of <xref target="RFC9553" section="4"/> apply. In addition, the security considerations for email addresses in <xref target="RFC5322"/> and <xref target="RFC6532"/> apply.</t>
 
-      <t>Allowing non-ASCII characters in email addresses increases the risk
+      <t>Specific to internationalized email addresses, allowing non-ASCII characters in email addresses increases the risk
       that visually similar characters will be mistaken for one another.
       This can be used to create an address that appears to a user to be
-        another address.</t>
-
-        <t>User interfaces <bcp14>SHOULD</bcp14> make potentially
+        another address. User interfaces <bcp14>SHOULD</bcp14> make potentially
       deceptive characters or labels apparent and <bcp14>SHOULD</bcp14> provide a way to
       inspect the exact address.  Implementations <bcp14>MUST</bcp14> preserve the complete
       address and <bcp14>MUST NOT</bcp14> use display similarity as evidence that two
