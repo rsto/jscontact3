@@ -10,7 +10,7 @@
      docName="draft-loffredo-calext-jscontact-eai-00"
      ipr="trust200902"
      submissionType="IETF"
-     updates="9553,9982"
+     updates="9553"
      version="3">
   <front>
     <title abbrev="EAI in JSContact">Internationalized Email Addresses in JSContact</title>
@@ -74,7 +74,8 @@
       <t>This document changes the syntax accepted by the EmailAddress address
       property so that JSContact can represent both ASCII-only addresses
       and internationalized email addresses.  It does not require an ASCII
-      alternate address.  This document defines JSContact version 3.0.</t>
+      alternate address.  This document defines JSContact version 3.0, which
+      succeeds version 2.0 <xref target="RFC9982"/>.</t>
     </section>
 
     <section anchor="conventions" numbered="true" toc="include">
@@ -90,7 +91,8 @@
       <name>JSContact Version 3.0</name>
       <t>This document redefines the syntax of the address property of an
       EmailAddress object.  The newly accepted values can be rejected by an
-      implementation of JSContact version 2.0.  Consequently, this change is
+      implementation of JSContact version 2.0 <xref target="RFC9982"/>.
+      Consequently, this change is
       backwards incompatible according to <xref target="RFC9553"
       section="1.9"/> and requires a new major version.</t>
       <t>This document therefore defines JSContact version "3.0".
