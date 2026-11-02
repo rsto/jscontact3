@@ -45,7 +45,7 @@
     <keyword>vCard</keyword>
     <keyword>jCard</keyword>
     <abstract>
-      <t>This document defines how to convert contact information between the JSContact and vCard data formats.  It defines conversion rules for every JSContact and vCard element registered at IANA at the time of publication.  It also defines new JSContact properties as well as vCard properties and parameters, to support converting arbitrary or unknown JSContact and vCard elements. This document obsoletes RFC 9555 and updates its definitions for JSContact version "2.0".</t>
+      <t>This document defines how to convert contact information between the JSContact and vCard data formats.  It defines conversion rules for every JSContact and vCard element registered at IANA at the time of publication.  It also defines new JSContact properties as well as vCard properties and parameters, to support converting arbitrary or unknown JSContact and vCard elements. This document obsoletes RFC 9555 and updates its definitions for JSContact versions "2.0" and "3.0".</t>
     </abstract>
     <note removeInRFC="true">
       <t>Differences from RFC 9555 are documented in <xref target="differences_from_rfc9555"/>.</t>
@@ -63,7 +63,7 @@
         <name>Scope and Goals</name>
         <t>This document outlines how to convert between the <xref target="RFC6350">vCard</xref> and <xref target="RFC9553">JSContact</xref> data formats.  It describes which elements are common to both, but also highlights where the two formats differ. For each common element, it defines a conversion rule and includes an example of how to convert that element. All vCard and JSContact elements that IANA registers for common use are in scope. Elements that IANA registers for reserved use and obsolete elements are out of scope.</t>
         <t>For elements that have no counterpart in the other format, it is the goal of this document to define how to preserve them during conversion, but in general it is not the goal to achieve this by defining new standard elements. Instead, this document updates <xref target="RFC6350"/> and <xref target="RFC9553"/> by defining vCard and JSContact elements to preserve elements that have no equivalent in the other format. These conversion-specific properties are defined in Section <xref target="vcard_prop_jsprop" format="counter"/> for vCard, and <xref target="jscontact_prop_vcard"/> for JSContact. </t>
-        <t>This document obsoletes <xref target="RFC9555"/>. For contents that remain unchanged, it includes all verified errata for the obsoleted document. The conversion rules are updated for JSContact version "2.0", defined in <xref target="I-D.ietf-calext-jscontact-uid"/>.</t>
+        <t>This document obsoletes <xref target="RFC9555"/>. For contents that remain unchanged, it includes all verified errata for the obsoleted document. The conversion rules are updated for JSContact versions "2.0" and "3.0", defined in <xref target="I-D.ietf-calext-jscontact-uid"/> and <xref target="I-D.loffredo-calext-jscontact-eai"/>.</t>
         <t><xref target="updates_to_jscontact"/> replaces the JSContact "vCardProps", "vCardParams" and "vCardName" properties originally defined in <xref target="RFC9555"/> with the new "vCard" property. The new property allows for edge cases where the former elements were insufficient. For vCard, <xref target="updates_to_vcard"/> replaces the <xref target="RFC9554" section="4.7" sectionFormat="parens">PROP-ID</xref> parameter with the new JSID parameter. Both changes align the conversion-specific elements of vCard and JSContact with those defined for iCalendar and JSCalendar in <xref target="I-D.ietf-calext-jscalendar-icalendar"/>, allowing for code reuse for implementations that support these formats.</t>
       </section>
       <section>
@@ -755,6 +755,7 @@ CREATED:19940930T143510Z
         <section anchor="vcard_prop_email">
           <name>EMAIL</name>
           <t>The <xref target="RFC6350" section="6.4.2" sectionFormat="parens">EMAIL property</xref> converts to an <xref target="RFC9553" section="2.3.1" sectionFormat="parens">EmailAddress object</xref>.  The converted object is set in the "emails" property of the Card object.  The EMAIL property value converts to the "address" property of the EmailAddress object.  The PREF and TYPE parameters convert according to the rules defined in <xref target="vcard_parameters"/>.</t>
+          <t>Only values that are valid "addr-spec" values (<xref target="RFC5322" section="3.4.1"/> and <xref target="RFC6532" section="3.2"/>) convert to JSContact. If the property value is an internationalized email address, then it only converts to a Card of version "3.0" or higher (<xref target="I-D.loffredo-calext-jscontact-eai"/>). How to convert other values, or internationalized email addresses to lower JSContact versions, is implementation-specific. Implementations <bcp14>MAY</bcp14> convert such EMAIL properties to the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
           <t>The following example illustrates how to convert the EMAIL property:</t>
           <figure anchor="test_vcard_prop_email">
             <name>EMAIL Conversion Example</name>
@@ -3685,9 +3686,11 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
         </reference>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5234.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6473.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6474.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6715.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6869.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7095.xml"/>
@@ -3697,6 +3700,7 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-jscontact-uid.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-jscontact-profiles.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-vcard4-bis.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.loffredo-calext-jscontact-eai.xml"/>
       </references>
       <references>
         <name>Informative References</name>
@@ -3765,6 +3769,7 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
           <name>vCard to JSContact</name>
           <ul>
             <li>Converting the UID property to the "uid" property is redefined for JSContact version "2.0". See <xref target="convert_card_uid"/>.</li>
+            <li>Converting the EMAIL property is redefined for JSContact version "3.0". See <xref target="vcard_prop_email"/>.</li>
           </ul>
         </section>
       </section>
