@@ -217,11 +217,12 @@ FN:Joannes Chrysostomus Wolfg
           <t>The following examples illustrate how to convert the GROUP parameter:</t>
           <figure anchor="test_vcard_param_group">
             <name>Example of How to Preserve the Group Name for a Known Property</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 item1.TEL;VALUE=uri:tel:+1-555-555-5555
 item1.X-ABLabel:Test
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "phones": {
   "p1": {
     "number": "tel:+1-555-555-5555",
@@ -248,10 +249,11 @@ item1.X-ABLabel:Test
           </figure>
           <figure anchor="test_vcard_param_group_2">
             <name>Example of How to Preserve the Group Name for an Unknown Property</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 item2.X-FOO:bar
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "vCard": {
   "properties": [
     ["x-foo", {
@@ -279,12 +281,13 @@ item2.X-FOO:bar
           <t>The following examples illustrate how to convert the LANGUAGE parameter:</t>
           <figure anchor="test_vcard_param_language">
             <name>LANGUAGE Conversion Example: One Dominant Language</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 FN;LANGUAGE=EN:John Doe
 TITLE;ALTID=1;LANGUAGE=EN:Boss
 TITLE;ALTID=1;LANGUAGE=fr:Patron
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "language": "en",
 "name": {
   "full": "John Doe"
@@ -304,12 +307,13 @@ TITLE;ALTID=1;LANGUAGE=fr:Patron
           <t>As a special case, if one or more vCard properties of the same type do not have the LANGUAGE parameter set, add them to the non-localized Card.  Convert any with LANGUAGE parameters to the "localizations" property.  <xref target="test_vcard_param_language_2"/> illustrates this.</t>
           <figure anchor="test_vcard_param_language_2">
             <name>LANGUAGE Conversion Example: Property without Language</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 FN:John Doe
 TITLE;ALTID=1:Boss
 TITLE;ALTID=1;LANGUAGE=fr:Patron
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "name": {
   "full": "John Doe"
 },
@@ -352,13 +356,14 @@ TITLE;ALTID=1;LANGUAGE=fr:Patron
           <t>The following example illustrates how to convert the PHONETIC parameter:</t>
           <figure anchor="test_vcard_param_phonetic">
             <name>PHONETIC Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 LANGUAGE:zh-Hant
 N;ALTID=1;LANGUAGE=zh-Hant:孫;中山;文,逸仙;;
 N;ALTID=1;PHONETIC=jyut;
   SCRIPT=Latn;LANGUAGE=yue:syun1;zung1saan1;man4,jat6sin1;;
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "language": "zh-Hant",
 "name": {
   "components": [
@@ -564,10 +569,11 @@ TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
           <t>The following example illustrates how to convert the ADR property:</t>
           <figure anchor="test_vcard_prop_adr">
             <name>ADR Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 ADR;TYPE=work;CC=US:;;54321 Oak St;Reston;VA;20190;USA;;;;54321;Oak St;;;;;;
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "addresses": {
   "ADDR-1" : {
     "contexts": { "work": true },
@@ -592,10 +598,11 @@ ADR;TYPE=work;CC=US:;;54321 Oak St;Reston;VA;20190;USA;;;;54321;Oak St;;;;;;
           <t>The following example illustrates how to convert the ANNIVERSARY property:</t>
           <figure anchor="test_vcard_prop_anniversary">
             <name>ANNIVERSARY Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 ANNIVERSARY:19860201
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "anniversaries": {
   "ANNIVERSARY-1" : {
     "kind": "wedding",
@@ -616,12 +623,13 @@ ANNIVERSARY:19860201
           <t>The following example illustrates how to convert the BDAY property:</t>
           <figure anchor="test_vcard_prop_bday">
             <name>BDAY Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 BDAY:19531015T231000Z
 BIRTHPLACE:
  123 Main Street\nAny Town, CA 91921-1234\nU.S.A.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "anniversaries": {
   "ANNIVERSARY-1" : {
     "kind": "birth",
@@ -650,11 +658,12 @@ BIRTHPLACE:
           <t>The following example illustrates how to convert the CALADRURI property:</t>
           <figure anchor="test_vcard_prop_caladruri">
             <name>CALADRURI Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 CALADRURI;PREF=1:mailto:janedoe@example.com
 CALADRURI:https://example.com/calendar/jdoe
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "schedulingAddresses": {
   "SCHEDULING-1": {
     "uri": "mailto:janedoe@example.com",
@@ -673,11 +682,12 @@ CALADRURI:https://example.com/calendar/jdoe
           <t>The following example illustrates how to convert the CALURI property:</t>
           <figure anchor="test_vcard_prop_caluri">
             <name>CALURI Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 CALURI;PREF=1:https://cal.example.com/calA
 CALURI;MEDIATYPE=text/calendar:https://ftp.example.com/calA.ics
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "calendars": {
   "CAL-1": {
     "kind": "calendar",
@@ -701,10 +711,11 @@ CALURI;MEDIATYPE=text/calendar:https://ftp.example.com/calA.ics
           <t>The following example illustrates how to convert the CATEGORIES property:</t>
           <figure anchor="test_vcard_prop_categories">
             <name>CATEGORIES Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 CATEGORIES:internet,IETF,Industry,Information Technology
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "keywords": {
   "internet": true,
   "IETF": true,
@@ -724,10 +735,11 @@ CATEGORIES:internet,IETF,Industry,Information Technology
           <t>The following example illustrates how to convert the CONTACT-URI property:</t>
           <figure anchor="test_vcard_prop_contact_uri">
             <name>CONTACT-URI Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 CONTACT-URI;PREF=1:mailto:contact@example.com
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "links": {
   "CONTACT-1": {
     "kind": "contact",
@@ -744,10 +756,11 @@ CONTACT-URI;PREF=1:mailto:contact@example.com
           <t>The following example illustrates how to convert the CREATED property:</t>
           <figure anchor="test_vcard_prop_created">
             <name>CREATED Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 CREATED:19940930T143510Z
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "created": "1994-09-30T14:35:10Z"
 ]]></sourcecode>
           </figure>
@@ -759,11 +772,12 @@ CREATED:19940930T143510Z
           <t>The following example illustrates how to convert the EMAIL property:</t>
           <figure anchor="test_vcard_prop_email">
             <name>EMAIL Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 EMAIL;TYPE=work:jqpublic@xyz.example.com
 EMAIL;PREF=1:jane_doe@example.com
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "emails": {
   "EMAIL-1": {
     "contexts": { "work": true },
@@ -783,12 +797,13 @@ EMAIL;PREF=1:jane_doe@example.com
           <t>The following example illustrates how to convert the DEATHDATE property:</t>
           <figure anchor="test_vcard_prop_deathdate">
             <name>DEATHDATE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 DEATHDATE:19960415
 DEATHPLACE:
  5 Court Street\nNew England\, ND 58647\nU.S.A.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "anniversaries": {
   "ANNIVERSARY-2" : {
     "kind": "death",
@@ -817,11 +832,12 @@ DEATHPLACE:
           <t>The following example illustrates how to convert the EXPERTISE property:</t>
           <figure anchor="test_vcard_prop_expertise">
             <name>EXPERTISE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 EXPERTISE;LEVEL=beginner;INDEX=2:Chinese literature
 EXPERTISE;INDEX=1;LEVEL=expert:chemistry
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "personalInfo": {
   "PERSINFO-1" : {
     "kind": "expertise",
@@ -845,11 +861,12 @@ EXPERTISE;INDEX=1;LEVEL=expert:chemistry
           <t>The following example illustrates how to convert the FBURL property:</t>
           <figure anchor="test_vcard_prop_fburl">
             <name>FBURL Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 FBURL;PREF=1:https://www.example.com/busy/janedoe
 FBURL;MEDIATYPE=text/calendar:https://example.com/busy/project-a.ifb
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "calendars": {
   "FBURL-1": {
     "kind": "freeBusy",
@@ -873,10 +890,11 @@ FBURL;MEDIATYPE=text/calendar:https://example.com/busy/project-a.ifb
           <t>The following example illustrates how to convert the FN property:</t>
           <figure anchor="test_vcard_prop_fn">
             <name>FN Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 FN:John Q. Public, Esq.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "name": {
   "full": "John Q. Public, Esq."
 }
@@ -898,10 +916,11 @@ FN:John Q. Public, Esq.
           <t>The following example illustrates how to convert the GRAMGENDER property:</t>
           <figure anchor="test_vcard_prop_gramgender">
             <name>GRAMGENDER Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 GRAMGENDER:NEUTER
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "speakToAs": {
   "grammaticalGender": "neuter"
 }
@@ -914,11 +933,12 @@ GRAMGENDER:NEUTER
           <t>The following example illustrates how to convert the HOBBY property:</t>
           <figure anchor="test_vcard_prop_hobby">
             <name>HOBBY Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 HOBBY;INDEX=1;LEVEL=high:reading
 HOBBY;INDEX=2;LEVEL=high:sewing
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "personalInfo": {
   "PERSINFO-1" : {
     "kind": "hobby",
@@ -943,10 +963,11 @@ HOBBY;INDEX=2;LEVEL=high:sewing
           <t>The following example illustrates how to convert the IMPP property:</t>
           <figure anchor="test_vcard_prop_impp">
             <name>IMPP Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 IMPP;PREF=1:xmpp:alice@example.com
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "onlineServices": {
   "OS-1": {
     "uri": "xmpp:alice@example.com",
@@ -969,11 +990,12 @@ IMPP;PREF=1:xmpp:alice@example.com
           <t>The following example illustrates how to convert the INTEREST property:</t>
           <figure anchor="test_vcard_prop_interest">
             <name>INTEREST Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 INTEREST;INDEX=1;LEVEL=medium:r&b music
 INTEREST;INDEX=2;LEVEL=high:rock&roll music
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "personalInfo": {
   "PERSINFO-1" : {
     "kind": "interest",
@@ -997,10 +1019,11 @@ INTEREST;INDEX=2;LEVEL=high:rock&roll music
           <t>The following example illustrates how to convert the KEY property:</t>
           <figure anchor="test_vcard_prop_key">
             <name>KEY Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 KEY:https://www.example.com/keys/jdoe.cer
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "cryptoKeys": {
   "KEY-1": {
     "uri": "https://www.example.com/keys/jdoe.cer"
@@ -1015,10 +1038,11 @@ KEY:https://www.example.com/keys/jdoe.cer
           <t>The following example illustrates how to convert the KIND property:</t>
           <figure anchor="test_vcard_prop_kind">
             <name>KIND Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 KIND:individual
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "kind": "individual"
 ]]></sourcecode>
           </figure>
@@ -1029,12 +1053,13 @@ KIND:individual
           <t>The following example illustrates how to convert the LANG property:</t>
           <figure anchor="test_vcard_prop_lang">
             <name>LANG Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 LANG;TYPE=work;PREF=1:en
 LANG;TYPE=work;PREF=2:fr
 LANG;TYPE=home:fr
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "preferredLanguages": {
   "LANG-1": {
     "language": "en",
@@ -1060,10 +1085,11 @@ LANG;TYPE=home:fr
           <t>The following example illustrates how to convert the LANGUAGE property:</t>
           <figure anchor="test_vcard_prop_language">
             <name>LANGUAGE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 LANGUAGE:de-AT
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "language": "de-AT"
 ]]></sourcecode>
           </figure>
@@ -1074,10 +1100,11 @@ LANGUAGE:de-AT
           <t>The following example illustrates how to convert the LOGO property:</t>
           <figure anchor="test_vcard_prop_logo">
             <name>LOGO Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 LOGO:https://www.example.com/pub/logos/abccorp.jpg
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "media": {
   "LOGO-1": {
     "kind": "logo",
@@ -1095,13 +1122,14 @@ LOGO:https://www.example.com/pub/logos/abccorp.jpg
           <t>The following examples illustrate how to convert the MEMBER property:</t>
           <figure anchor="test_vcard_prop_member">
             <name>Converting the MEMBER Property</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 KIND:group
 FN:The Doe family
 MEMBER:urn:uuid:03a0e51f-d1aa-4385-8a53-e29025acd8af
 MEMBER:urn:uuid:b8767877-b4a1-4c70-9acc-505d3819e519
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "kind": "group",
 "name": {
   "full": "The Doe family"
@@ -1114,11 +1142,12 @@ MEMBER:urn:uuid:b8767877-b4a1-4c70-9acc-505d3819e519
           </figure>
           <figure anchor="test_vcard_prop_member_text">
             <name>Converting the MEMBER Property with text value</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 KIND:group
 MEMBER;VALUE=text:AD8B50F23FF244F1@example.com
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "kind": "group",
 "members": {
   "AD8B50F23FF244F1@example.com": true
@@ -1192,10 +1221,11 @@ MEMBER;VALUE=text:AD8B50F23FF244F1@example.com
           <t>The following example illustrates how to convert the N property:</t>
           <figure anchor="test_vcard_prop_n">
             <name>N Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 N;SORT-AS="Stevenson,John Philip":Stevenson;John;Philip,Paul;Dr.;Jr.,M.D.,A.C.P.;;Jr.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "name": {
   "components":[
     { "kind": "surname", "value": "Stevenson" },
@@ -1223,10 +1253,11 @@ N;SORT-AS="Stevenson,John Philip":Stevenson;John;Philip,Paul;Dr.;Jr.,M.D.,A.C.P.
           <t>The following example illustrates how to convert the NICKNAME property:</t>
           <figure anchor="test_vcard_prop_nickname">
             <name>NICKNAME Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 NICKNAME:Johnny
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "nicknames": {
    "NICK-1": {
     "name": "Johnny"
@@ -1241,11 +1272,12 @@ NICKNAME:Johnny
           <t>The following example illustrates how to convert the NOTE property:</t>
           <figure anchor="test_vcard_prop_note">
             <name>NOTE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 NOTE;CREATED=20221123T150132Z;AUTHOR-NAME="John":
  Office hours are from 0800 to 1715 EST\, Mon-Fri.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "notes": {
   "NOTE-1" : {
      "note": "Office hours are from 0800 to 1715 EST, Mon-Fri.",
@@ -1267,10 +1299,11 @@ NOTE;CREATED=20221123T150132Z;AUTHOR-NAME="John":
           <t>The following example illustrates how to convert the ORG property:</t>
           <figure anchor="test_vcard_prop_org">
             <name>ORG Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 ORG;SORT-AS="ABC":ABC\, Inc.;North American Division;Marketing
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "organizations": {
   "ORG-1": {
     "name": "ABC, Inc.",
@@ -1290,11 +1323,12 @@ ORG;SORT-AS="ABC":ABC\, Inc.;North American Division;Marketing
           <t>The following example illustrates how to convert the ORG-DIRECTORY property:</t>
           <figure anchor="test_vcard_prop_org_directory">
             <name>ORG-DIRECTORY Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 ORG-DIRECTORY;INDEX=1:https://directory.mycompany.example.com
 ORG-DIRECTORY;PREF=1:ldap://ldap.tech.example/o=Tech,ou=Engineering
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "directories": {
   "DIRECTORY-1": {
     "kind": "directory",
@@ -1316,10 +1350,11 @@ ORG-DIRECTORY;PREF=1:ldap://ldap.tech.example/o=Tech,ou=Engineering
           <t>The following example illustrates how to convert the PHOTO property:</t>
           <figure anchor="test_vcard_prop_photo">
             <name>PHOTO Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 PHOTO:https://www.example.com/pub/photos/jqpublic.gif
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "media": {
    "PHOTO-1": {
      "kind": "photo",
@@ -1335,10 +1370,11 @@ PHOTO:https://www.example.com/pub/photos/jqpublic.gif
           <t>The following example illustrates how to convert the PRODID property:</t>
           <figure anchor="test_vcard_prop_prodid">
             <name>PRODID Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 PRODID:ACME Contacts App version 1.23.5
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "prodId": "ACME Contacts App version 1.23.5"
 ]]></sourcecode>
           </figure>
@@ -1349,11 +1385,12 @@ PRODID:ACME Contacts App version 1.23.5
           <t>The following example illustrates how to convert the PRONOUNS property:</t>
           <figure anchor="test_vcard_prop_pronouns">
             <name>PRONOUNS Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 PRONOUNS;PREF=2:they/them
 PRONOUNS;PREF=1:xe/xir
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "speakToAs": {
   "pronouns": {
     "PRONOUNS-1": {
@@ -1376,12 +1413,13 @@ PRONOUNS;PREF=1:xe/xir
           <t>The following example illustrates how to convert the RELATED property:</t>
           <figure anchor="test_vcard_prop_related">
             <name>RELATED Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 RELATED;TYPE=friend:urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6
 RELATED;TYPE=contact:https://example.com/directory/john.vcf
 RELATED;VALUE=text:Please contact my deputy John for any inquiries.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "relatedTo" : {
   "urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6" : {
     "relation" : {
@@ -1406,10 +1444,11 @@ RELATED;VALUE=text:Please contact my deputy John for any inquiries.
           <t>The following example illustrates how to convert the REV property:</t>
           <figure anchor="test_vcard_prop_rev">
             <name>REV Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 REV:19951031T222710Z
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "updated": "1995-10-31T22:27:10Z"
 ]]></sourcecode>
           </figure>
@@ -1421,11 +1460,12 @@ REV:19951031T222710Z
           <t>The following example illustrates how to convert the ROLE property:</t>
           <figure anchor="test_vcard_prop_role">
             <name>ROLE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 group1.ROLE:Project Leader
 group1.ORG:ABC, Inc.
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "titles": {
   "ROLE-1": {
     "kind": "role",
@@ -1448,10 +1488,11 @@ group1.ORG:ABC, Inc.
           <t>The following example illustrates how to convert the SOCIALPROFILE property:</t>
           <figure anchor="test_vcard_prop_socialprofile">
             <name>SOCIALPROFILE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 SOCIALPROFILE;SERVICE-TYPE=Mastodon:https://example.com/@foo
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "onlineServices": {
   "OS-1": {
     "service": "Mastodon",
@@ -1467,10 +1508,11 @@ SOCIALPROFILE;SERVICE-TYPE=Mastodon:https://example.com/@foo
           <t>The following example illustrates how to convert the SOUND property:</t>
           <figure anchor="test_vcard_prop_sound">
             <name>SOUND Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 SOUND:CID:JOHNQPUBLIC.19960229T080000.xyzMail@example.com
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "media": {
   "SOUND-1": {
     "kind": "sound",
@@ -1486,10 +1528,11 @@ SOUND:CID:JOHNQPUBLIC.19960229T080000.xyzMail@example.com
           <t>The following example illustrates how to convert the SOURCE property:</t>
           <figure anchor="test_vcard_prop_source">
             <name>SOURCE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 SOURCE:https://dir.example.com/addrbook/jdoe/Jean%20Dupont.vcf
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "directories": {
    "ENTRY-1": {
      "kind": "entry",
@@ -1550,11 +1593,12 @@ SOURCE:https://dir.example.com/addrbook/jdoe/Jean%20Dupont.vcf
           <t>The following example illustrates how to convert the TEL property:</t>
           <figure anchor="test_vcard_prop_tel">
             <name>TEL Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 TEL;VALUE=uri;PREF=1;TYPE="voice,home":tel:+1-555-555-5555;ext=5555
 TEL;VALUE=uri;TYPE=home:tel:+33-01-23-45-67
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "phones": {
   "PHONE-1": {
     "contexts": { "private": true },
@@ -1576,10 +1620,11 @@ TEL;VALUE=uri;TYPE=home:tel:+33-01-23-45-67
           <t>The following example illustrates how to convert the TITLE property:</t>
           <figure anchor="test_vcard_prop_title">
             <name>TITLE Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 TITLE:Research Scientist
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "titles": {
   "TITLE-1": {
     "kind": "title",
@@ -1607,19 +1652,21 @@ TITLE:Research Scientist
           <t>The following examples illustrate how to convert the UID property:</t>
           <figure anchor="test_vcard_prop_uid">
             <name>UID Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 UID:urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "uid": "urn:uuid:f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
 ]]></sourcecode>
           </figure>
           <figure anchor="test_vcard_prop_uid_valuetype">
             <name>UID Conversion Example with Value Type</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 UID;VALUE=text:77A50EF0-54CA-40B0-B878-B3580B4100A2
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "uid": "77A50EF0-54CA-40B0-B878-B3580B4100A2",
 "vCard": {
   "convertedProperties": {
@@ -1638,10 +1685,11 @@ UID;VALUE=text:77A50EF0-54CA-40B0-B878-B3580B4100A2
           <t>The following example illustrates how to convert the URL property:</t>
           <figure anchor="test_vcard_prop_url">
             <name>URL Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 URL:https://example.org/restaurant.french/~chezchic.html
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "links": {
   "LINK-1": {
     "uri": "https://example.org/restaurant.french/~chezchic.html"
@@ -1661,11 +1709,12 @@ URL:https://example.org/restaurant.french/~chezchic.html
           <t>The following example illustrates how to convert the X-ABLabel property:</t>
           <figure anchor="test_vcard_prop_xablabel">
             <name>X-ABLabel Conversion Example</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 item1.TEL;VALUE=uri:tel:+1-555-555-5555
 item1.X-ABLabel:foo
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "phones": {
   "p1": {
     "number": "tel:+1-555-555-5555",
@@ -3203,12 +3252,13 @@ item1.X-ABLabel:foo
           <t>The example in <xref target="test_jscontact_prop_vcard"/> describes how to convert unknown vCard elements to the "vCard" property. The "X-FOO" parameter set on the FN property illustrates how to preserve an unknown vCard parameter on a property that does convert to a standard JSContact element. The "X-BAR" property illustrates how to convert entirely unknown vCard properties.</t>
           <figure anchor="test_jscontact_prop_vcard">
             <name>Converting unknown vCard elements to the vCard property</name>
-            <sourcecode type="vcard"><![CDATA[
+            <sourcecode><![CDATA[
+--- vCard:
 VERSION:4.0
 FN;X-FOO=bar:test
 X-BAR:bam
-]]></sourcecode>
-            <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "name": {
   "full": "test"
 },
@@ -3294,7 +3344,8 @@ jscomps-entry-verb = *QSAFE-CHAR ; encode special characters according to RFC 68
               <t>The following example demonstrates the use of positional entries for the name "Jane Doe".  The given name is ordered before the surname.  No secondary index is required for either positional because both are zero.</t>
               <figure anchor="test_vcard_param_jscomps">
                 <name>Example of a Secondary Positional Index</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "name": {
   "components": [
     { "kind": "given", "value": "Jane" },
@@ -3303,8 +3354,8 @@ jscomps-entry-verb = *QSAFE-CHAR ; encode special characters according to RFC 68
   "isOrdered": true,
   "...": ""
 }
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 N;JSCOMPS=";1;0":Doe;Jane;;;;;;
 FN;DERIVED=TRUE:Jane Doe
 ]]></sourcecode>
@@ -3312,7 +3363,8 @@ FN;DERIVED=TRUE:Jane Doe
               <t>The following example demonstrates a secondary positional index.  The "Jr." generation marker only counts once because it occurs in both the designated generation component and the backwards-compatible honorific suffixes component.</t>
               <figure anchor="test_vcard_param_jscomps_2">
                 <name>Example of Positional Entries</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "name": {
   "components": [
     { "kind": "given", "value": "John" },
@@ -3325,15 +3377,16 @@ FN;DERIVED=TRUE:Jane Doe
   "isOrdered": true,
   "...": ""
 }
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 N;JSCOMPS=";1;2;2,1;0;6;4,1":Stevenson;John;Philip,Paul;;Jr.,M.D.;;Jr.
 ]]></sourcecode>
               </figure>
               <t>The following example demonstrates the use of separator entries for the (shortened for brevity) address "54321 Oak St, Reston". The first entry defines the default separator to be ", ".  The second and fourth positional entries are separated with the separator value " ".  For backwards compatibility, the street address component of the ADR property contains both the street number and name, but it is not referred to in the JSCOMPS parameter and does not contribute to the count of values.</t>
               <figure anchor="test_vcard_param_jscomps_3">
                 <name>Example of Separator Entries</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "addresses": {
   "a1": {
     "components": [
@@ -3346,8 +3399,8 @@ N;JSCOMPS=";1;2;2,1;0;6;4,1":Stevenson;John;Philip,Paul;;Jr.,M.D.;;Jr.
     "isOrdered": true
   }
 }
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 ADR;JSCOMPS="s,\, ;10;s, ;11;3":;;54321 Oak St;Reston;;;;;;;Oak St;54321;;;;;;
 ]]></sourcecode>
               </figure>
@@ -3376,10 +3429,11 @@ jsid-param  = "JSID" "=" param-value
             <dd>
               <figure anchor="test_vcard_param_jsid">
                 <name>Converting the JSID parameter on an EMAIL property</name>
-                <sourcecode type="vcard"><![CDATA[
+                <sourcecode><![CDATA[
+--- vCard:
 EMAIL;JSID=xyz:jane_doe@example.com
-]]></sourcecode>
-                <sourcecode type="json"><![CDATA[
+
+--- JSContact:
 "emails": {
   "xyz": {
     "address": "jane_doe@example.com"
@@ -3466,37 +3520,40 @@ jsprop-param  = *(
               <t>This illustrates how to convert a property at the top level in a Card object that is unknown to the implementation.</t>
               <figure anchor="test_vcard_prop_jsprop">
                 <name>Unknown Property Example</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "someUnknownProperty": true
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 JSPROP;JSPTR="someUnknownProperty":true
 ]]></sourcecode>
               </figure>
               <t>This illustrates how to convert a vendor-specific property at the top level of a Card object.  Note the required use of quoted string for the JSPTR value, which allows the path to include the COLON (U+003A) character.</t>
               <figure anchor="test_vcard_prop_jsprop_2">
                 <name>Vendor-Specific Property Conversion Example</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "example.com:foo": {
   "bar": 1234
 }
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 JSPROP;JSPTR="example.com:foo":{"bar":1234}
 ]]></sourcecode>
               </figure>
               <t>This illustrates how to convert a vendor-specific property at a nested level in a Card object using a path relative to the Card object.  Although not recommended, the property name includes the SOLIDUS (U+002F) character, which requires escaping in the JSON pointer.</t>
               <figure anchor="test_vcard_prop_jsprop_3">
                 <name>Nested Vendor-Specific Property Example with a Path Relative to Card</name>
-                <sourcecode type="json"><![CDATA[
+                <sourcecode><![CDATA[
+--- JSContact:
 "phones": {
   "phone1": {
     "number": "+33-01-23-45-67",
     "example.com:foo/bar": "tux hux"
   }
 }
-]]></sourcecode>
-                <sourcecode type="vcard"><![CDATA[
+
+--- vCard:
 TEL;JSID=phone1:+33-01-23-45-67
 JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
  "tux hux"
