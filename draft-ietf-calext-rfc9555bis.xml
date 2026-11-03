@@ -383,7 +383,7 @@ TITLE;ALTID=1;LANGUAGE=fr:Patron
 LANGUAGE:zh-Hant
 N;ALTID=1;LANGUAGE=zh-Hant:孫;中山;文,逸仙;;
 N;ALTID=1;PHONETIC=jyut;
-  SCRIPT=Latn;LANGUAGE=yue:syun1;zung1saan1;man4,jat6sin1;;
+ SCRIPT=Latn;LANGUAGE=yue:syun1;zung1saan1;man4,jat6sin1;;
 
 --- JSContact:
 "language": "zh-Hant",
@@ -3379,7 +3379,7 @@ jscomps-entry-verb = *QSAFE-CHAR ; encode special characters according to RFC 68
 }
 
 --- vCard:
-N;JSCOMPS=";1;0":Doe;Jane;;;;;;
+N;JSCOMPS=";1;0":Doe;Jane;;;;;
 FN;DERIVED=TRUE:Jane Doe
 ]]></sourcecode>
               </figure>
@@ -3424,7 +3424,7 @@ N;JSCOMPS=";1;2;2,1;0;6;4,1":Stevenson;John;Philip,Paul;;Jr.,M.D.;;Jr.
 }
 
 --- vCard:
-ADR;JSCOMPS="s,\, ;10;s, ;11;3":;;54321 Oak St;Reston;;;;;;;Oak St;54321;;;;;;
+ADR;JSCOMPS="s,\, ;10;s, ;11;3":;;54321 Oak St;Reston;;;;;;;54321;Oak St;;;;;;
 ]]></sourcecode>
               </figure>
             </dd>
