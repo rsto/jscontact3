@@ -95,7 +95,7 @@ EMAIL:foo@example.com
 END:VCARD
 ]]></sourcecode>
           </figure>
-          <t>A line containing just the value <tt>...</tt> stands for any other properties that might be present in the vCard but are irrelevant for this example. <xref target="example_notation_jscontact_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_jscontact_implicit_explicit"/>.</t>
+          <t>A line containing just the value <tt>...</tt> stands for any other properties that might be present in the vCard but are irrelevant for this example.  The value <tt>...</tt> does not represent a property for which at least one same-named property is explicitly stated in the example. <xref target="example_notation_jscontact_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_jscontact_implicit_explicit"/>.</t>
           <figure anchor="example_notation_jscontact_dotdotdot">
             <name>Example for additional properties represented by <tt>...</tt>
             </name>
@@ -114,11 +114,12 @@ FN:Joannes Chrysostomus Wolfg
 ]]></sourcecode>
           </figure>
         </section>
-        <section anchor="notation_jscalendar">
+        <section anchor="notation_jscontact">
           <name>JSContact Examples</name>
           <t>A JSContact example always represents a Card object, even if the example only depicts other JSContact objects and properties.</t>
           <t>JSContact objects are depicted either explicitly or implicitly. An explicit JSContact object starts and ends with braces.  An implicit JSContact object omits braces, it only consists of JSON name/value pairs, separated by comma.</t>
           <t>An implicit JSContact object is assumed to be of type Card, unless it contains the <tt>@type</tt> property with a different value.  It is assumed to contain all mandatory properties with some value; if they are not depicted, their actual value is irrelevant for the main point of the example. The default version of the Card is "2.0".</t>
+          <t>A JSContact property that is set to its default value is equivalent to the property being omitted.  An example may depict either.</t>
           <t><xref target="example_notation_jscalendar_implicit_explicit"/> illustrates this with multiple examples, all of which represent the same JSContact data.  The first example contains an implicit JSContact object of type Card.  The second example contains an explicit Name object but the Card object containing it is omitted.  The third example contains the full Card object, nothing is omitted.</t>
           <figure anchor="example_notation_jscalendar_implicit_explicit">
             <name>Examples for implicit and explicit JSContact object notation</name>
@@ -153,6 +154,26 @@ FN:Joannes Chrysostomus Wolfg
 ]]></sourcecode>
           </figure>
         </section>
+        <section anchor="notation_conversion">
+          <name>Conversion Examples</name>
+          <t>A conversion example depicts vCard data together with the JSContact data it converts to.  The vCard data follows the notation defined in <xref target="notation_vcard"/>, the JSContact data follows the notation defined in <xref target="notation_jscontact"/>.</t>
+          <t>The vCard data is preceded by a line containing just <tt>---&#160;vCard:</tt>, and the JSContact data is preceded by a line containing just <tt>---&#160;JSContact:</tt>.  These marker lines are not part of the example data.  Empty lines are not part of the example data either and are ignored.  <xref target="example_notation_conversion"/> illustrates this.</t>
+          <figure anchor="example_notation_conversion">
+            <name>Example for the notation of a conversion example</name>
+            <sourcecode><![CDATA[
+--- vCard:
+FN:John Doe
+
+--- JSContact:
+"name": {
+  "full": "John Doe"
+}
+]]></sourcecode>
+          </figure>
+          <t>A conversion example applies in both directions: the vCard data converts to the JSContact data, and the JSContact data converts to the vCard data.</t>
+          <t>Keys of JSON objects that represent a collection of same-typed values (<xref target="choosing_identifiers"/>) are illustrative, unless the vCard data sets them with the <xref target="vcard_param_jsid">JSID parameter</xref>.</t>
+          <t>Unless the conversion rules for an element state otherwise, the order of vCard elements is not significant, including properties and parameters.  Similarly, the order of JSON arrays is insignificant, unless the conversion rules state otherwise.  The order of components within a structured vCard value is significant, but the order of values within one such component is not (e.g. the order of multiple entries in an N property's surnames component is insignificant).</t>
+        </section>
       </section>
     </section>
     <section anchor="vcard_jscontact_conversion">
@@ -166,7 +187,7 @@ FN:Joannes Chrysostomus Wolfg
           <t>Implementations that convert a vCard without a <xref target="RFC6350" section="6.7.6" sectionFormat="parens">UID property</xref> to a Card of version "2.0" or higher <bcp14>MUST NOT</bcp14> generate a unique identifier as value for the <xref target="RFC9553" section="2.1.9" sectionFormat="parens">"uid" property</xref>.</t>
           <t>When converting a vCard without UID property to JSContact version "1.0", implementations <bcp14>MUST</bcp14> generate a value for the "uid" property. Generating unique identifiers is implementation-specific. An implementation <bcp14>SHOULD</bcp14> generate the same value when generating the same Card multiple times. <xref target="RFC9982" section="2"/> describes why this is problematic. Consequently, implementations <bcp14>SHOULD NOT</bcp14> convert to version "1.0" Card objects.</t>
         </section>
-        <section>
+        <section anchor="choosing_identifiers">
           <name>Choosing Identifiers</name>
           <t>Multivalued properties in JSContact are typically represented as a JSON object where the object keys are of the Id type (<xref target="RFC9553" derivedContent="RFC9553" section="1.4.1" sectionFormat="of"/>) and the object values are the converted vCard property.  In the absence of the JSID parameter (see <xref target="vcard_param_jsid"/>), implementations are free to choose any identifier as key for such entries.  Whatever identifier generation scheme implementations use, they <bcp14>MUST</bcp14> generate values that are valid according to the definition of the Id type in <xref target="RFC9553"/>.  For example, this could be an incrementing number across all identifier keys in the Card object or only unique within one JSON object.</t>
         </section>
@@ -554,7 +575,7 @@ TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
               </tr>
             </tbody>
           </table>
-          <t>If the <xref target="vcard_param_jscomps">JSCOMPS</xref> parameter is set and valid, then the Address object's "isOrdered" property value is "true", and the "defaultSeparator" property and any separator name components are set according to the parameter value.  The order in the "components" property <bcp14>MUST</bcp14> adhere to the order of the JSCOMPS parameter value.</t>
+          <t>If the <xref target="vcard_param_jscomps">JSCOMPS</xref> parameter is set and valid, then the Address object's "isOrdered" property value is "true", and the "defaultSeparator" property and any separator name components are set according to the parameter value.  The order in the "components" property <bcp14>MUST</bcp14> adhere to the order of the JSCOMPS parameter value.  If the "isOrdered" property value is "true", then the order of the elements in the "components" property is significant (see <xref target="notation_conversion"/>).</t>
           <t>If the JSCOMPS parameter is not set, then the Address object's "isOrdered" property value is "false", and the "defaultSeparator" property <bcp14>MUST NOT</bcp14> be set.  The order in the "components" property <bcp14>MUST</bcp14> follow the order of values in the ADR structured value when read from left to right.</t>
           <ul empty="true">
             <li>The LABEL parameter converts to the Address object's "full" property.</li>
@@ -1214,7 +1235,7 @@ MEMBER;VALUE=text:AD8B50F23FF244F1@example.com
               </tr>
             </tbody>
           </table>
-          <t>If the <xref target="vcard_param_jscomps">JSCOMPS</xref> parameter is set, then the Name object's "isOrdered" property value is "true", and the "defaultSeparator" property and any "separator" NameComponent objects are set according to the parameter value.  The order in the "components" property <bcp14>MUST</bcp14> adhere to the order of the JSCOMPS parameter value.</t>
+          <t>If the <xref target="vcard_param_jscomps">JSCOMPS</xref> parameter is set, then the Name object's "isOrdered" property value is "true", and the "defaultSeparator" property and any "separator" NameComponent objects are set according to the parameter value.  The order in the "components" property <bcp14>MUST</bcp14> adhere to the order of the JSCOMPS parameter value.  If the "isOrdered" property value is "true", then the order of the elements in the "components" property is significant (see <xref target="notation_conversion"/>).</t>
           <t>If the JSCOMPS parameter is not set, then the Name object's "isOrdered" property value is "false", and the "defaultSeparator" property <bcp14>MUST NOT</bcp14> be set.  The order in the "components" property <bcp14>MUST</bcp14> follow the order of values in the N structured value when read from left to right.</t>
           <t>If the SORT-AS parameter is set, then its structured value converts to the Name object's "sortAs" property according to <xref target="n_kind_conversion"/>.  An empty or non-existent component value indicates that no sort is defined for this kind.</t>
           <t>The path of the N property in the <xref target="jscontact_prop_vcard" sectionFormat="parens">"convertedProperties" property</xref> is "name/components".</t>
@@ -1295,6 +1316,7 @@ NOTE;CREATED=20221123T150132Z;AUTHOR-NAME="John":
           <t>The <xref target="RFC6350" section="6.6.4" sectionFormat="parens">ORG property</xref> converts to an <xref target="RFC9553" section="2.2.3" sectionFormat="parens">Organization object</xref>. The converted object is set in the "organizations" property of the Card object.  The organization name in the ORG property value converts to the "name" property of the Organization object. Any organizational unit names convert to the "units" property.</t>
           <t>Implementations <bcp14>MAY</bcp14> allow representation of organizational units without the organizational name.  In this case, the first component of the ORG value <bcp14>MUST</bcp14> be an empty string (e.g., "ORG:;DepartmentA").  The ALTID and LANGUAGE parameters convert according to the rules defined in <xref target="vcard_parameters"/>.</t>
           <t>The first item of the comma-separated SORT-AS parameter value converts to the Organization object's "sortAs" property.  The subsequent items convert to the "sortAs" property of the corresponding OrgUnit object.  The TYPE parameter converts according to the rules defined in <xref target="vcard_parameters"/>.</t>
+          <t>The order of the elements in the "units" property is significant, and so is the order of the items in the SORT-AS parameter value (see <xref target="notation_conversion"/>).</t>
           <t>The path of the ORG property in the <xref target="jscontact_prop_vcard" sectionFormat="parens">"convertedProperties" property</xref> is "organizations/{id}/name", where "{id}" denotes the identifier of the Organization object.</t>
           <t>The following example illustrates how to convert the ORG property:</t>
           <figure anchor="test_vcard_prop_org">
@@ -3233,7 +3255,7 @@ item1.X-ABLabel:foo
                   <t>The key <bcp14>MUST</bcp14> be a valid key of a PatchObject as defined in <xref target="RFC9553" section="1.4.3" sectionFormat="of"/>.  The key <bcp14>MAY</bcp14> point into a nested object.</t>
                 </dd>
                 <dt>properties: *[][] (optional)</dt>
-                <dd>This contains properties of the vCard which did not convert to standard JSContact elements. The value <bcp14>MUST</bcp14> be a list of vCard properties formatted in jCard as defined in <xref target="RFC7095" section="3.3" sectionFormat="of"/>.
+                <dd>This contains properties of the vCard which did not convert to standard JSContact elements. The value <bcp14>MUST</bcp14> be a list of vCard properties formatted in jCard as defined in <xref target="RFC7095" section="3.3" sectionFormat="of"/>. The order of the list elements is not significant, but the order of the elements within each jCard-formatted property is.
               </dd>
               </dl>
               <t>A VCardProperty object has the following properties:</t>
