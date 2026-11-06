@@ -120,8 +120,8 @@
       <blockquote>
         <t>address: String (mandatory).</t>
         <t>The email address.  This <bcp14>MUST</bcp14> be an addr-spec value as defined in
-        <xref target="RFC5322" section="3.4.1"/>, extended to support UTF-8 as specified
-        in <xref target="RFC6532" section="3.2"/>.</t>
+        <xref target="RFC5322" section="3.4.1"/> and extended in
+        <xref target="RFC6532" section="3.2"/>.</t>
       </blockquote>
       <t>This document does not define normalization or comparison rules for
       email addresses.  The syntax and interpretation of internationalized
