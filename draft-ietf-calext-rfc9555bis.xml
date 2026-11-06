@@ -790,7 +790,8 @@ CREATED:19940930T143510Z
         <section anchor="vcard_prop_email">
           <name>EMAIL</name>
           <t>The <xref target="RFC6350" section="6.4.2" sectionFormat="parens">EMAIL property</xref> converts to an <xref target="RFC9553" section="2.3.1" sectionFormat="parens">EmailAddress object</xref>.  The converted object is set in the "emails" property of the Card object.  The EMAIL property value converts to the "address" property of the EmailAddress object.  The PREF and TYPE parameters convert according to the rules defined in <xref target="vcard_parameters"/>.</t>
-          <t>Only values that are valid "addr-spec" values (<xref target="RFC5322" section="3.4.1"/> and <xref target="RFC6532" section="3.2"/>) convert to JSContact. If the property value is an internationalized email address, then it only converts to a Card of version "3.0" or higher (<xref target="I-D.loffredo-calext-jscontact-eai"/>). How to convert other values, or internationalized email addresses to lower JSContact versions, is implementation-specific. Implementations <bcp14>MAY</bcp14> convert such EMAIL properties to the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
+          <t>Only values that are valid "addr-spec" values as defined in <xref target="RFC5322" section="3.4.1"/> and extended in <xref target="RFC6532" section="3.2"/> convert to JSContact. The EMAIL property value converts to and from the "address" property without modification. In particular, vCard property values may contain non-ASCII characters (<xref target="RFC6350" section="3.1"/>), so internationalized email addresses need not be percent-encoded or otherwise transformed.</t>
+          <t>If the property value is an internationalized email address, then it only converts to a Card of version "3.0" or higher (<xref target="I-D.loffredo-calext-jscontact-eai"/>). How to convert other values, or internationalized email addresses to lower JSContact versions, is implementation-specific. Implementations <bcp14>MAY</bcp14> preserve them in the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
           <t>The following example illustrates how to convert the EMAIL property:</t>
           <figure anchor="test_vcard_prop_email">
             <name>EMAIL Conversion Example</name>
@@ -808,6 +809,22 @@ EMAIL;PREF=1:jane_doe@example.com
   "EMAIL-2": {
     "address": "jane_doe@example.com",
     "pref": 1
+  }
+}
+]]></sourcecode>
+          </figure>
+          <t>The following example illustrates how to convert the EMAIL property with an internationalized email address:</t>
+          <figure anchor="test_vcard_prop_email_intl">
+            <name>EMAIL Conversion Example with Internationalized Email Address</name>
+            <sourcecode><![CDATA[
+--- vCard:
+EMAIL:jürgen@example.com
+
+--- JSContact:
+"version": "3.0",
+"emails": {
+  "EMAIL-1": {
+    "address": "jürgen@example.com"
   }
 }
 ]]></sourcecode>
@@ -907,7 +924,7 @@ FBURL;MEDIATYPE=text/calendar:https://example.com/busy/project-a.ifb
         <section anchor="vcard_prop_fn">
           <name>FN</name>
           <t>The <xref target="RFC6350" section="6.2.1" sectionFormat="parens">FN property</xref> converts to the <xref target="RFC9553" section="2.2.1" sectionFormat="parens">Name object</xref> in the "name" property of the Card object.  The FN property value converts to the "full" property of the Name object.</t>
-          <t>If the LANGUAGE parameter is set, then the FN property converts as outlined in <xref target="vcard_param_language"/>.  In the unexpected case where the vCard contains more than one FN property without the LANGUAGE parameter, convert the FN property that has the least parameters.  If multiple such FN properties are present, choose any of them. All other FN properties do not convert to JSContact. Implementations <bcp14>MAY</bcp14> convert them to the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
+          <t>If the LANGUAGE parameter is set, then the FN property converts as outlined in <xref target="vcard_param_language"/>.  In the unexpected case where the vCard contains more than one FN property without the LANGUAGE parameter, convert the FN property that has the least parameters.  If multiple such FN properties are present, choose any of them. All other FN properties do not convert to JSContact. Implementations <bcp14>MAY</bcp14> preserve them in the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
           <t>The path of the FN property in the <xref target="jscontact_prop_vcard" sectionFormat="parens">"convertedProperties" property</xref> is "name/full".</t>
           <t>The following example illustrates how to convert the FN property:</t>
           <figure anchor="test_vcard_prop_fn">
