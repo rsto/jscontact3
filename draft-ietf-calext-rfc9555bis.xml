@@ -174,7 +174,7 @@ FN:John Doe
           <t>A conversion example applies in both directions: the vCard data converts to the JSContact data, and the JSContact data converts to the vCard data.</t>
           <t>Keys of JSON objects that represent a collection of same-typed values (<xref target="choosing_identifiers"/>) are illustrative, unless the vCard data sets them with the <xref target="vcard_param_jsid">JSID parameter</xref>.</t>
           <t>Similarly, the names of vCard property groups and the values of ALTID parameters are illustrative.</t>
-          <t>Unless the conversion rules for an element state otherwise, the order of vCard elements is not significant, including properties and parameters.  Similarly, the order of JSON arrays is insignificant, unless the conversion rules state otherwise.  The order of components within a structured vCard value is significant, but the order of values within one such component is not (e.g. the order of multiple entries in an N property's surnames component is insignificant).</t>
+          <t>Unless the conversion rules for an element state otherwise, the order of vCard elements is not significant, including properties and parameters.  Similarly, the order of JSON arrays is insignificant, unless the conversion rules state otherwise or a JSON pointer in the example refers to an array element by its index (e.g. "name/components/0/phonetic" in a "localizations" property).  The order of components within a structured vCard value is significant, but the order of values within one such component is not (e.g. the order of multiple entries in an N property's surnames component is insignificant).</t>
         </section>
       </section>
     </section>
