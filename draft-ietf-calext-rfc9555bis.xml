@@ -77,8 +77,8 @@
             <li>An example that only contains vCard properties implicitly represents a vCard (e.g. the <tt>BEGIN:VCARD</tt> and <tt>END:VCARD</tt> lines are implicit).</li>
             <li>The vCard implicitly contains all mandatory properties with some value. If they are not included in the example, then their actual value is irrelevant for the example. The default value for the VERSION property is "4.0".</li>
           </ul>
-          <t><xref target="example_notation_jscontact_implicit_explicit"/> contains three examples, all of which represent the same vCard data.  In the first example, the <tt>BEGIN</tt> and <tt>END</tt> lines and the mandatory properties are implicit. In the second example, only the BEGIN and END lines of the vCard are implicit. The third example depicts a complete vCard, nothing is implicit.</t>
-          <figure anchor="example_notation_jscontact_implicit_explicit">
+          <t><xref target="example_notation_vcard_implicit_explicit"/> contains three examples, all of which represent the same vCard data.  In the first example, the <tt>BEGIN</tt> and <tt>END</tt> lines and the mandatory properties are implicit. In the second example, only the BEGIN and END lines of the vCard are implicit. The third example depicts a complete vCard, nothing is implicit.</t>
+          <figure anchor="example_notation_vcard_implicit_explicit">
             <name>Examples for implicit and explicit vCard notation</name>
             <sourcecode type="vcard"><![CDATA[
 EMAIL:foo@example.com
@@ -96,8 +96,8 @@ EMAIL:foo@example.com
 END:VCARD
 ]]></sourcecode>
           </figure>
-          <t>A line containing just the value <tt>...</tt> stands for any other properties that might be present in the vCard but are irrelevant for this example.  The value <tt>...</tt> does not represent a property for which at least one same-named property is explicitly stated in the example. <xref target="example_notation_jscontact_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_jscontact_implicit_explicit"/>.</t>
-          <figure anchor="example_notation_jscontact_dotdotdot">
+          <t>A line containing just the value <tt>...</tt> stands for any other properties that might be present in the vCard but are irrelevant for this example.  The value <tt>...</tt> does not represent a property for which at least one same-named property is explicitly stated in the example. <xref target="example_notation_vcard_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_vcard_implicit_explicit"/>.</t>
+          <figure anchor="example_notation_vcard_dotdotdot">
             <name>Example for additional properties represented by <tt>...</tt>
             </name>
             <sourcecode type="vcard"><![CDATA[
@@ -106,8 +106,8 @@ BEGIN:VCARD
 EMAIL:foo@example.com
 ]]></sourcecode>
           </figure>
-          <t>A line starting with a single space represents the continuation of a folded content line (<xref target="RFC6350" section="3.2"/>).  <xref target="example_notation_jscontact_folded"/> illustrates this.</t>
-          <figure anchor="example_notation_jscontact_folded">
+          <t>A line starting with a single space represents the continuation of a folded content line (<xref target="RFC6350" section="3.2"/>).  <xref target="example_notation_vcard_folded"/> illustrates this.</t>
+          <figure anchor="example_notation_vcard_folded">
             <name>Example for a folded content line</name>
             <sourcecode type="vcard"><![CDATA[
 FN:Joannes Chrysostomus Wolfg
@@ -121,8 +121,8 @@ FN:Joannes Chrysostomus Wolfg
           <t>JSContact objects are depicted either explicitly or implicitly. An explicit JSContact object starts and ends with braces.  An implicit JSContact object omits braces, it only consists of JSON name/value pairs, separated by comma.</t>
           <t>An implicit JSContact object is assumed to be of type Card, unless it contains the <tt>@type</tt> property with a different value.  It is assumed to contain all mandatory properties with some value; if they are not depicted, their actual value is irrelevant for the main point of the example. The default version of the Card is "2.0".</t>
           <t>A JSContact property that is set to its default value is equivalent to the property being omitted.  An example may depict either.</t>
-          <t><xref target="example_notation_jscalendar_implicit_explicit"/> illustrates this with multiple examples, all of which represent the same JSContact data.  The first example contains an implicit JSContact object of type Card.  The second example contains an explicit Name object but the Card object containing it is omitted.  The third example contains the full Card object, nothing is omitted.</t>
-          <figure anchor="example_notation_jscalendar_implicit_explicit">
+          <t><xref target="example_notation_jscontact_implicit_explicit"/> illustrates this with multiple examples, all of which represent the same JSContact data.  The first example contains an implicit JSContact object of type Card.  The second example contains an explicit Name object but the Card object containing it is omitted.  The third example contains the full Card object, nothing is omitted.</t>
+          <figure anchor="example_notation_jscontact_implicit_explicit">
             <name>Examples for implicit and explicit JSContact object notation</name>
             <sourcecode type="json"><![CDATA[
 "name": {
@@ -143,8 +143,8 @@ FN:Joannes Chrysostomus Wolfg
 }
 ]]></sourcecode>
           </figure>
-          <t>A property with name <tt>"..."</tt> and value <tt>""</tt> stands for additional properties that might be present in a JSContact object but are irrelevant for this example, including mandatory properties. <xref target="example_notation_jscalendar_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_jscalendar_implicit_explicit"/>.</t>
-          <figure anchor="example_notation_jscalendar_dotdotdot">
+          <t>A property with name <tt>"..."</tt> and value <tt>""</tt> stands for additional properties that might be present in a JSContact object but are irrelevant for this example, including mandatory properties. <xref target="example_notation_jscontact_dotdotdot"/> illustrates this as an alternative representation for the examples of <xref target="example_notation_jscontact_implicit_explicit"/>.</t>
+          <figure anchor="example_notation_jscontact_dotdotdot">
             <name>Example for additional properties represented by <tt>...</tt>
             </name>
             <sourcecode type="json"><![CDATA[
