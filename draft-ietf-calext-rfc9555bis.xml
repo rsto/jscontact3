@@ -293,21 +293,21 @@ item2.X-FOO:bar
         </section>
         <section anchor="vcard_param_language">
           <name>LANGUAGE</name>
-          <t>The <xref target="RFC6350" section="5.1" sectionFormat="parens">LANGUAGE parameter</xref> converts to an entry in the Card object's "localizations" property (<xref target="RFC9553" derivedContent="RFC9553" section="2.7.1" sectionFormat="of"/>) for that vCard property on which this parameter is set.  The value of the LANGUAGE parameter defines the language tag key in the "localizations" property.</t>
-          <t>This specification does not define a single standard conversion rule for how to convert the property values.  Instead, building the localizations value is implementation-specific. Implementations that convert to a <xref target="I-D.ietf-calext-jscontact-profiles">JSContact profile</xref> <bcp14>MUST</bcp14> adhere to the profile-specific restrictions, if any.</t>
-          <t>Two options to populate the "localizations" property are:</t>
+          <t>The <xref target="RFC6350" section="5.1" sectionFormat="parens">LANGUAGE parameter</xref> converts to the Card object's "localizations" property (<xref target="RFC9553" derivedContent="RFC9553" section="2.7.1" sectionFormat="of"/>).</t>
+          <t>Localizations in vCard and JSContact differ subtly.  For example, alternative vCard properties that share an ALTID value are peers, whereas JSContact models localizations as patches to the properties of the non-localized Card.  Similarly, JSContact defines the main language for the Card, whereas a vCard only has a default language if it contains the <xref target="RFC9554" section="3.3" sectionFormat="parens">LANGUAGE property</xref>; individual vCard properties can also be in a language different from the vCard's default language.  Finally, some JSContact properties convert to vCard parameters (e.g., LABEL), but whether the LANGUAGE parameter applies to parameter values is not defined.  Converting localizations is therefore implementation-specific, and conversion between implementations can be lossy.  Implementations that convert to a <xref target="I-D.ietf-calext-jscontact-profiles">JSContact profile</xref> <bcp14>MUST</bcp14> adhere to the profile-specific restrictions, if any.</t>
+          <t>The following guidelines cover the common case of localized property values, such as of the FN, N, ADR, ORG and TITLE properties.  For vCard properties that share the same ALTID parameter value:</t>
           <ul>
-            <li>One Patch per Property: For each vCard property with a LANGUAGE parameter, set the complete path in the PatchObject to the JSContact property that the vCard property converts to.  The value of the patch is the converted property value.  This is simple to process and adequate if the vCard only contains a few properties with the LANGUAGE parameter.</li>
-            <li>Bundle Patches by Parent: If a PatchObject contains multiple paths that have the same parent paths, then it might be possible to combine these patches into one patch that patches the parent property.  This is possible if the property in the Card is patched in its entirety.</li>
+            <li>One of these properties converts to the non-localized Card.  This is preferably the property without the LANGUAGE parameter, or else the property whose LANGUAGE parameter value equals the Card's "language" property.</li>
+            <li>Each other property converts to a PatchObject in the "localizations" property, keyed by its LANGUAGE parameter value.  The patch replaces either the JSContact object to which the property converts (e.g., "organizations/o1") or some of its properties (e.g., "titles/t1/name").</li>
           </ul>
-          <t>Generally, localizations only localize properties that are present in the non-localized version of this Card.  <xref target="test_vcard_param_language"/> illustrates this.</t>
           <t>The following examples illustrate how to convert the LANGUAGE parameter:</t>
           <figure anchor="test_vcard_param_language">
-            <name>LANGUAGE Conversion Example: One Dominant Language</name>
+            <name>LANGUAGE Conversion Example: Card Language</name>
             <sourcecode><![CDATA[
 --- vCard:
-FN;LANGUAGE=EN:John Doe
-TITLE;ALTID=1;LANGUAGE=EN:Boss
+LANGUAGE:en
+FN;LANGUAGE=en:John Doe
+TITLE;ALTID=1;LANGUAGE=en:Boss
 TITLE;ALTID=1;LANGUAGE=fr:Patron
 
 --- JSContact:
@@ -327,7 +327,6 @@ TITLE;ALTID=1;LANGUAGE=fr:Patron
 }
 ]]></sourcecode>
           </figure>
-          <t>As a special case, if one or more vCard properties of the same type do not have the LANGUAGE parameter set, add them to the non-localized Card.  Convert any with LANGUAGE parameters to the "localizations" property.  <xref target="test_vcard_param_language_2"/> illustrates this.</t>
           <figure anchor="test_vcard_param_language_2">
             <name>LANGUAGE Conversion Example: Property without Language</name>
             <sourcecode><![CDATA[
@@ -2403,7 +2402,7 @@ item1.X-ABLabel:foo
           </tbody>
         </table>
         <t>The Card object's "@type" and "version" properties do not convert to a vCard property; a vCard generated from a Card always has a VERSION property value of "4.0" (see <xref target="vcard_prop_version"/>).</t>
-        <t>The "localizations" property converts by converting the properties in the PatchObject using the same rules as outlined in <xref target="jscontact_to_vcard_props_card"/>. The <xref target="vcard_param_language">LANGUAGE parameter</xref> <bcp14>MUST</bcp14> be set on each resulting property with the parameter value being the language key of the "localizations" property. The <xref target="vcard_param_altid">ALTID parameter</xref> <bcp14>MUST</bcp14> be set and its value be equal for all properties having the same JSON pointer path in the "localizations" property and the non-localized Card.</t>
+        <t>Converting the "localizations" property is implementation-specific (see <xref target="vcard_param_language"/>).  For the common case of localized property values, one option is to apply each localization's PatchObject to the non-localized Card and convert each patched JSContact object to a vCard property using the rules outlined in <xref target="jscontact_to_vcard_props_card"/>.  The <xref target="vcard_param_language">LANGUAGE parameter</xref> of the resulting property is set to the localization's language tag, and its <xref target="vcard_param_altid">ALTID parameter</xref> value equals that of the non-localized vCard property.</t>
         <t>Other properties <bcp14>MAY</bcp14> be converted to <xref target="vcard_prop_jsprop">JSPROP properties</xref>.</t>
       </section>
       <section anchor="convert_jscontact_to_vcard_new_crypto_key">
@@ -3311,7 +3310,7 @@ item1.X-ABLabel:foo
                 <dt>convertedProperties: String[VCardProperty] (optional)</dt>
                 <dd>
                   <t>This contains conversion-related information about the vCard properties that got partially or fully converted to JSContact.  Each key defines the path to a JSContact element.  The value for each key contains information about the vCard property which converted to the JSContact element located at that key.</t>
-                  <t>Unless otherwise defined for a specific vCard property, the path points to the JSContact property that the vCard property value converts to (e.g., see <xref target="test_vcard_prop_impp"/>). A path <bcp14>MUST NOT</bcp14> point to or into the "localizations" property, but a localization <bcp14>MAY</bcp14> contain its own "vCard" property or patch the "vCard" property of the non-localized Card object.</t>
+                  <t>Unless otherwise defined for a specific vCard property, the path points to the JSContact property that the vCard property value converts to (e.g., see <xref target="test_vcard_prop_impp"/>). Whether a path points into the "localizations" property, or a localization patches the "vCard" property, is implementation-specific.</t>
                   <t>The key <bcp14>MUST</bcp14> be a valid key of a PatchObject as defined in <xref target="RFC9553" section="1.4.3" sectionFormat="of"/>.  The key <bcp14>MAY</bcp14> point into a nested object.</t>
                 </dd>
                 <dt>properties: *[][] (optional)</dt>
@@ -4052,6 +4051,7 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
             <li>Converting the EMAIL property is redefined for JSContact version "3.0". See <xref target="vcard_prop_email"/>.</li>
             <li>Converting the ADR property is revised for ignored street addresses, multiple values, component order, and localizations.  See <xref target="vcard_prop_adr"/>.</li>
             <li>Converting the N property is revised for ignored values, multiple values, and component order.  See <xref target="vcard_prop_n"/>.</li>
+            <li>Converting localizations is implementation-specific, with guidelines for the common case.  See <xref target="vcard_param_language"/>.</li>
           </ul>
         </section>
         <section>
@@ -4059,6 +4059,7 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
           <ul>
             <li>Converting the Address object is revised for street names and numbers.  See <xref target="convert_jscontact_to_vcard_new_address"/>.</li>
             <li>Converting the Name object is revised for secondary surnames, generations, and empty components.  See <xref target="convert_jscontact_to_vcard_new_name"/>.</li>
+            <li>Converting the "localizations" property is implementation-specific, with guidelines for the common case.  See <xref target="convert_jscontact_to_vcard_new_card"/>.</li>
           </ul>
         </section>
         <section>
