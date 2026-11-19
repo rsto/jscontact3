@@ -7,14 +7,15 @@
         ]>
 <rfc xmlns:xi="http://www.w3.org/2001/XInclude"
      category="std"
-     docName="draft-loffredo-calext-jscontact-eai-00"
+     docName="draft-loffredo-calext-jscontact-eai-01"
      ipr="trust200902"
+     consensus="true"
      submissionType="IETF"
      updates="9553"
      version="3">
   <front>
     <title abbrev="EAI in JSContact">Internationalized Email Addresses in JSContact</title>
-    <seriesInfo name="Internet-Draft" value="draft-loffredo-calext-jscontact-eai-00"/>
+    <seriesInfo name="Internet-Draft" value="draft-loffredo-calext-jscontact-eai-01"/>
     <author fullname="Mario Loffredo" initials="M." surname="Loffredo">
       <organization>IIT-CNR/Registro.it</organization>
       <address>
@@ -43,7 +44,7 @@
         <uri>https://www.fastmail.com</uri>
       </address>
     </author>
-    <date year="2026" month="October"/>
+    <date year="2026" month="November" day="19"/>
     <area>Applications and Real-Time</area>
     <workgroup>Calendaring Extensions</workgroup>
     <keyword>JSContact</keyword>
