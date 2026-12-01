@@ -800,8 +800,7 @@ CREATED:19940930T143510Z
         <section anchor="vcard_prop_email">
           <name>EMAIL</name>
           <t>The <xref target="RFC6350" section="6.4.2" sectionFormat="parens">EMAIL property</xref> converts to an <xref target="RFC9553" section="2.3.1" sectionFormat="parens">EmailAddress object</xref>.  The converted object is set in the "emails" property of the Card object.  The EMAIL property value converts to the "address" property of the EmailAddress object.  The PREF and TYPE parameters convert according to the rules defined in <xref target="vcard_parameters"/>.</t>
-          <t>Only values that are valid "addr-spec" values as defined in <xref target="RFC5322" section="3.4.1"/> and extended in <xref target="RFC6532" section="3.2"/> convert to JSContact. The EMAIL property value converts to and from the "address" property without modification. In particular, vCard property values may contain non-ASCII characters (<xref target="RFC6350" section="3.1"/>), so internationalized email addresses need not be percent-encoded or otherwise transformed.</t>
-          <t>If the property value is an internationalized email address, then it only converts to a Card of version "3.0" or higher (<xref target="I-D.loffredo-calext-jscontact-eai"/>). How to convert other values, or internationalized email addresses to lower JSContact versions, is implementation-specific. Implementations <bcp14>MAY</bcp14> preserve them in the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
+          <t>The value converts by removing any comments and folding white space (<xref target="RFC5322" section="3.2.2"/>) outside quoted strings. If the result is a valid "Mailbox" value as defined in <xref target="RFC5321" section="4.1.2"/>, then it converts to any JSContact version. If it is an internationalized email address as defined in <xref target="RFC6531" section="3.3"/>, then it only converts to a Card of version "3.0" or higher (<xref target="I-D.loffredo-calext-jscontact-eai"/>). How to convert other values, or internationalized email addresses to lower JSContact versions, is implementation-specific. Implementations <bcp14>MAY</bcp14> preserve them in the VCard object's "properties" property (<xref target="jscontact_prop_vcard"/>).</t>
           <t>The following example illustrates how to convert the EMAIL property:</t>
           <figure anchor="test_vcard_prop_email">
             <name>EMAIL Conversion Example</name>
@@ -3965,11 +3964,12 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
         </reference>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5234.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5321.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6350.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6473.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6474.xml"/>
-        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6531.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6715.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6869.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7095.xml"/>
