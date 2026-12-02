@@ -12,6 +12,7 @@
      consensus="true"
      submissionType="IETF"
      updates="9553"
+     sortRefs="true"
      version="3">
   <front>
     <title abbrev="EAI in JSContact">Internationalized Email Addresses in JSContact</title>
@@ -167,6 +168,29 @@
       </section>
     </section>
 
+    <section anchor="address-component-kinds" numbered="true" toc="include">
+      <name>Updated AddressComponent Kinds</name>
+      <t>This section updates the definitions of the "name" and "number" AddressComponent kinds, originally defined in <xref target="RFC9553" section="2.5.1.2"/>. The original definitions specified that street addresses have separate values for the street name and number. While this is applicable for some use cases and is close to other postal address standards, such as <xref target="ISO19160-4"/>, this design decision turned out to be problematic in some situations.</t>
+      <t>The order of street name and number in a street address differs by culture and region. For example, in street addresses in the United States of America the street number precedes the street name; in many European countries it is the opposite. To correctly render a street address from its name and number requires an implementation to determine the right order. If the Address object "isOrdered" property value is "true", then this is straightforward. Otherwise, an implementation has to heuristically determine that order, e.g., by inspecting the country code of the address, if present, and applying formatting templates as specified in <xref target="ISO19160-4"/> or similar.</t>
+      <t>Relatedly, a system might store postal addresses only with a combined street address value, as is the case for address books using the vCard data format <xref target="RFC6350"/> before the extended ADR property components introduced in <xref target="RFC9554"/>. To represent such street addresses in JSContact requires an implementation to dissect the existing combined street value into its name and number components, but this can be ambiguous.</t>
+      <t>To work around these issues, some implementations already store both the street name and number in the "name" address component, despite its original definition. This is especially the case for systems that implement the vCard and JSContact conversion rules of <xref target="RFC9555"/>, which instructs implementations to convert the street address component of the vCard ADR property to the "name" address component.</t>
+      <t>This document now updates the original definitions of <xref target="RFC9553"/> to match that practice. While doing so, this document also updates the definition of the "number" AddressComponent kind: it clarifies that this component signifies the house or building number in addresses without a street name, which, for example, can be the case in Japanese addresses. The definitions for the "name" and "number" kinds are replaced entirely as follows:</t>
+      <t>OLD:</t>
+      <blockquote>
+        <ul>
+          <li>number: the street number, e.g., "123".  This value is not restricted to numeric values and can include any value such as number ranges ("112-10"), grid style ("39.2 RD"), alphanumerics ("N6W23001"), or fractionals ("123 1/2").</li>
+          <li>name: the street name.</li>
+        </ul>
+      </blockquote>
+      <t>NEW:</t>
+      <blockquote>
+        <ul>
+          <li>number: the street number, e.g., "123".  This value is not restricted to numeric values and can include any value such as number ranges ("112-10"), grid style ("39.2 RD"), alphanumerics ("N6W23001"), or fractionals ("123 1/2").  In addresses without a street name, this is the house or building number (see Figure 33 of <xref target="RFC9553"/>).</li>
+          <li>name: the street name.  Some implementations do not store the street name and number separately, in which case this component contains both the street name and number, e.g., "54321 Oak St".  If so, an AddressComponent of kind "number" <bcp14>SHOULD NOT</bcp14> be set in addition.</li>
+        </ul>
+      </blockquote>
+      <t>The definitions of other AddressComponent kinds remain unchanged.</t>
+    </section>
 
     <section anchor="interop" numbered="true" toc="include">
       <name>Implementation and Interoperability Considerations</name>
@@ -200,6 +224,18 @@
         of this document to the "Reference or Description" field of the
         address property in the EmailAddress context in the "JSContact
         Properties" registry.</t>
+      </section>
+      <section anchor="iana-enum" numbered="true" toc="include">
+        <name>Update to the JSContact Enum Values Registry</name>
+        <t>IANA is requested to add a reference to <xref target="address-component-kinds"/>
+        of this document to the "Reference or Description" field of the
+        following enum values in the subregistry for the "kind" property in
+        the "AddressComponent" context of the "JSContact Enum Values"
+        registry:</t>
+        <ul spacing="compact">
+          <li>name</li>
+          <li>number</li>
+        </ul>
       </section>
     </section>
 
@@ -238,7 +274,19 @@
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5322.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6530.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6532.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9554.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9555.xml"/>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-rfc9555bis.xml"/>
+        <reference anchor="ISO19160-4" target="https://www.iso.org/standard/83470.html">
+          <front>
+            <title>Addressing - Part 4: International postal address components and template language</title>
+            <author>
+              <organization>ISO</organization>
+            </author>
+            <date year="2023" month="April"/>
+          </front>
+          <seriesInfo name="ISO" value="19160-4:2023"/>
+        </reference>
       </references>
     </references>
   </back>

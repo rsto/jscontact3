@@ -5,7 +5,7 @@
 <!ENTITY nbhy "&#8209;">
 <!ENTITY wj "&#8288;">
 ]>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" submissionType="IETF" category="std" consensus="true" docName="draft-ietf-calext-rfc9555bis-03" ipr="pre5378Trust200902" tocInclude="true" tocDepth="4" sortRefs="true" symRefs="true" updates="9553, 9554" obsoletes="9555" xml:lang="en" version="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" submissionType="IETF" category="std" consensus="true" docName="draft-ietf-calext-rfc9555bis-03" ipr="pre5378Trust200902" tocInclude="true" tocDepth="4" sortRefs="true" symRefs="true" updates="9554" obsoletes="9555" xml:lang="en" version="3">
   <front>
     <title abbrev="JSContact: Converting vCard">JSContact: Converting from and to vCard</title>
     <seriesInfo name="Internet-Draft" value="draft-ietf-calext-rfc9555bis-03"/>
@@ -45,7 +45,7 @@
     <keyword>vCard</keyword>
     <keyword>jCard</keyword>
     <abstract>
-      <t>This document defines how to convert contact information between the JSContact and vCard data formats.  It defines conversion rules for every JSContact and vCard element registered at IANA at the time of publication.  It also defines new JSContact properties as well as vCard properties and parameters, to support converting arbitrary or unknown JSContact and vCard elements. This document obsoletes RFC 9555 and updates RFC 9553 and RFC 9554.</t>
+      <t>This document defines how to convert contact information between the JSContact and vCard data formats.  It defines conversion rules for every JSContact and vCard element registered at IANA at the time of publication.  It also defines new JSContact properties as well as vCard properties and parameters, to support converting arbitrary or unknown JSContact and vCard elements. This document obsoletes RFC 9555 and updates RFC 9554.</t>
     </abstract>
     <note removeInRFC="true">
       <t>Differences from RFC 9555 are documented in <xref target="differences_from_rfc9555"/>.</t>
@@ -65,7 +65,7 @@
         <t>For elements that have no counterpart in the other format, it is the goal of this document to define how to preserve them during conversion, but in general it is not the goal to achieve this by defining new standard elements. Instead, this document defines vCard and JSContact elements to preserve elements that have no equivalent in the other format. These conversion-specific properties are defined in Section <xref target="vcard_prop_jsprop" format="counter"/> for vCard, and <xref target="jscontact_prop_vcard"/> for JSContact. </t>
         <t>This document obsoletes <xref target="RFC9555"/>. For contents that remain unchanged, it includes all verified errata for the obsoleted document. The conversion rules are updated for JSContact versions "2.0" and "3.0", defined in <xref target="RFC9982"/> and <xref target="I-D.loffredo-calext-jscontact-eai"/>.</t>
         <t><xref target="updates_to_jscontact"/> replaces the JSContact "vCardProps", "vCardParams" and "vCardName" properties originally defined in <xref target="RFC9555"/> with the new "vCard" property. The new property allows for edge cases where the former elements were insufficient. For vCard, <xref target="updates_to_vcard"/> replaces the <xref target="RFC9554" section="4.7" sectionFormat="parens">PROP-ID</xref> parameter with the new JSID parameter. Both changes align the conversion-specific elements of vCard and JSContact with those defined for iCalendar and JSCalendar in <xref target="I-D.ietf-calext-jscalendar-icalendar"/>, allowing for code reuse for implementations that support these formats.</t>
-        <t><xref target="jscontact_updated_address_kinds"/> updates the definitions of the "name" and "number" AddressComponent kinds, originally defined in <xref target="RFC9553"/>, to ease conversion between JSContact and vCard.  This also requires updating the definition of the ADR property (<xref target="vcard_updated_adr"/>), which, if implemented strictly, could lead to data loss.  Similarly, <xref target="vcard_updated_n"/> updates the definition of the N property to avoid data loss.</t>
+        <t><xref target="I-D.loffredo-calext-jscontact-eai"/> updates the definitions of the "name" and "number" AddressComponent kinds, originally defined in <xref target="RFC9553"/>, to ease conversion between JSContact and vCard.  This also requires updating the definition of the ADR property (<xref target="vcard_updated_adr"/>), which, if implemented strictly, could lead to data loss.  Similarly, <xref target="vcard_updated_n"/> updates the definition of the N property to avoid data loss.</t>
       </section>
       <section>
         <name>How to Read the Examples</name>
@@ -494,7 +494,7 @@ TEL;PROP-ID=xyz;VALUE=uri:tel:+1-555-555-5555;ext=5555
                 <td align="left">street address</td>
                 <td align="left">name</td>
                 <td align="left">
-                  <t>Do not convert if the "street number" or "street name" component has a non-empty value (see <xref target="vcard_updated_adr"/>). The value may contain both the street name and number (see <xref target="jscontact_updated_address_kinds"/>).</t>
+                  <t>Do not convert if the "street number" or "street name" component has a non-empty value (see <xref target="vcard_updated_adr"/>). The value may contain both the street name and number (see <xref target="I-D.loffredo-calext-jscontact-eai"/>).</t>
                 </td>
               </tr>
               <tr>
@@ -3365,28 +3365,6 @@ X-BAR:bam
           </figure>
         </section>
       </section>
-      <section anchor="jscontact_updated_address_kinds">
-        <name>Updated AddressComponent Kinds</name>
-        <t>This section updates the definitions of the "name" and "number" AddressComponent kinds, originally defined in <xref target="RFC9553" section="2.5.1.2"/>.  The new definitions improve interoperability with existing vCard data.  These changes do not invalidate existing JSContact data and do not introduce new JSContact elements, so no JSContact version change is required.</t>
-        <t>The original definition stated that the "name" AddressComponent contains the street name; the new definition states that it can contain both the street name and number.  This aligns the definition with vCard address semantics before <xref target="RFC9554"/>, and thus the majority of existing vCard data, which does not separate street name and number.  <xref target="RFC9555"/> already instructed implementations to convert such combined street name and number values from the <xref target="RFC6350"/> ADR "street address" component to an AddressComponent of kind "name".  This now aligns the JSContact definitions with that conversion rule.</t>
-        <t>The new definition of the "number" AddressComponent kind clarifies that it signifies the house or building number in addresses without a street name, which can occur in Japanese addresses, for example.</t>
-        <t>The definitions for the "name" and "number" kinds are replaced entirely as follows:</t>
-        <t>OLD:</t>
-        <blockquote>
-          <ul>
-            <li>number: the street number, e.g., "123".  This value is not restricted to numeric values and can include any value such as number ranges ("112-10"), grid style ("39.2 RD"), alphanumerics ("N6W23001"), or fractionals ("123 1/2").</li>
-            <li>name: the street name.</li>
-          </ul>
-        </blockquote>
-        <t>NEW:</t>
-        <blockquote>
-          <ul>
-            <li>number: the street number, e.g., "123".  This value is not restricted to numeric values and can include any value such as number ranges ("112-10"), grid style ("39.2 RD"), alphanumerics ("N6W23001"), or fractionals ("123 1/2").  In addresses without a street name, this is the house or building number (see Figure 33 of <xref target="RFC9553"/>).</li>
-            <li>name: the street name.  Some implementations do not store the street name and number separately, in which case this component contains both the street name and number, e.g., "54321 Oak St".  If so, an AddressComponent of kind "number" <bcp14>SHOULD NOT</bcp14> be set in addition.</li>
-          </ul>
-        </blockquote>
-        <t>The definitions of other AddressComponent kinds remain unchanged.</t>
-      </section>
     </section>
     <section anchor="updates_to_vcard">
       <name>Updates to vCard</name>
@@ -3915,14 +3893,6 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
             <dd>obsolete</dd>
           </dl>
         </section>
-        <section>
-          <name>"JSContact Enum Values" Registry</name>
-          <t>IANA will add <xref target="jscontact_updated_address_kinds"/> of this document to the Reference or Description of the following enum values in the subregistry for the "kind" property in the "AddressComponent" context of the "JSContact Enum Values" registry:</t>
-          <ul spacing="compact">
-            <li>name</li>
-            <li>number</li>
-          </ul>
-        </section>
       </section>
     </section>
   </middle>
@@ -4071,10 +4041,6 @@ JSPROP;JSPTR="phones/phone1/example.com:foo~1bar":
       </section>
       <section>
         <name>Changes to JSContact</name>
-        <section>
-          <name>Updated AddressComponent Kinds</name>
-          <t>The definition of the "name" AddressComponent kind now allows values that contain both the street name and number.  The definition of the "number" kind now covers house or building numbers in addresses without a street name.  See <xref target="jscontact_updated_address_kinds"/>.</t>
-        </section>
         <section anchor="jscontact_obsoleted_properties">
           <name>Obsoleted Properties</name>
           <t>The following JSContact properties became obsolete:</t>
