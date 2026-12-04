@@ -296,7 +296,7 @@
           <t>Unless otherwise specified for a particular property, there are no uniqueness constraints on an Id value
             (other than, of course, the requirement that you cannot have two values with the same key within a single
             JSON map). For example, two <xref target="card">Card</xref> objects might use the same Ids in their
-            respective photos properties. Or within the same Card, the same Id could appear in the emails and phones
+            respective media properties. Or within the same Card, the same Id could appear in the emails and phones
             properties. These situations do not imply any semantic connections among the objects.
           </t>
         </section>
@@ -1147,7 +1147,9 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 <figure anchor="example-full">
                   <name>Example for the full Property</name>
                   <sourcecode name="" type="json">
-"full": "Mr. John Q. Public, Esq."
+"name": {
+  "full": "Mr. John Q. Public, Esq."
+}
 </sourcecode>
                 </figure>
               </dd>
@@ -1168,7 +1170,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 </t>
                 <t><xref target="example-name-sortas"/>
                   illustrates the use of the sortAs property. The property value indicates that the middle name followed
-                  by both surnames should be used when sorting the name by surname. The absence of "middle" indicates
+                  by the surname should be used when sorting the name by surname. The absence of "given2" indicates
                   that the middle name on its own should be disregarded during sort. Even though the name only contains
                   one name component for the given name, the sortAs property still explicitly defines how to sort by the
                   given name; otherwise, sorting by it would be undefined.
@@ -1217,26 +1219,23 @@ jsversion = 1*DIGIT "." 1*DIGIT
             <figure anchor="example-name-phonetic">
               <name>Example for the phonetic and localizations Properties</name>
               <sourcecode type="">
-{
-  "@type": "Card",
-  "language": "zh-Hant",
-  "name": {
-    "components": [
-      { "kind": "surname", "value": "孫" },
-      { "kind": "given", "value": "中山" },
-      { "kind": "given2", "value": "文" },
-      { "kind": "given2", "value": "逸仙" }
-    ]
-  },
-  "localizations": {
-    "yue": {
-      "name/phoneticSystem": "jyut",
-      "name/phoneticScript": "Latn",
-      "name/components/0/phonetic": "syun1",
-      "name/components/1/phonetic": "zung1saan1",
-      "name/components/2/phonetic": "man4",
-      "name/components/3/phonetic": "jat6sin1"
-    }
+"language": "zh-Hant",
+"name": {
+  "components": [
+    { "kind": "surname", "value": "孫" },
+    { "kind": "given", "value": "中山" },
+    { "kind": "given2", "value": "文" },
+    { "kind": "given2", "value": "逸仙" }
+  ]
+},
+"localizations": {
+  "yue": {
+    "name/phoneticSystem": "jyut",
+    "name/phoneticScript": "Latn",
+    "name/components/0/phonetic": "syun1",
+    "name/components/1/phonetic": "zung1saan1",
+    "name/components/2/phonetic": "man4",
+    "name/components/3/phonetic": "jat6sin1"
   }
 }
 </sourcecode>
@@ -1960,7 +1959,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 The phonetic system used in the AddressComponent phonetic property. Also see <xref target="prop-phonetic"/>.
               </dd>
             </dl>
-            <t>The following example illustrates the use of the address property for "54321 Oak St, Reston, CA 20190,
+            <t>The following example illustrates the use of the address property for "54321 Oak St, Reston, VA 20190,
               USA". Additional examples are shown in <xref target="address-examples"/>.
             </t>
             <figure anchor="example-address-us">
@@ -2040,7 +2039,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 </ul>
               </dd>
               <dt>phonetic: String (optional).</dt>
-              <dd>The pronunciation of the name component. If this property is set, then at least one of the Address
+              <dd>The pronunciation of the address component. If this property is set, then at least one of the Address
                 object phoneticSystem or phoneticScript properties <bcp14>MUST</bcp14> be set. Also see <xref target="prop-phonetic"/>.
               </dd>
             </dl>
@@ -2059,7 +2058,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
       { "kind": "number", "value": "46" },
       { "kind": "name", "value": "1 Sukhumvit 51 Alley" },
       { "kind": "subdistrict", "value": "Khlong Tan Nuea" },
-      { "kind": "district", "value": " Watthana" },
+      { "kind": "district", "value": "Watthana" },
       { "kind": "locality", "value": "Bangkok" },
       { "kind": "country", "value": "Thailand" },
       { "kind": "postcode", "value": "10110" }
@@ -2096,7 +2095,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
    }
 },
 "localizations": {
-  "jp": {
+  "ja": {
     "addresses/k26": {
       "components": [
         { "kind": "region", "value": "東京都" },
@@ -2155,17 +2154,16 @@ jsversion = 1*DIGIT "." 1*DIGIT
             <sourcecode name="" type="json">
 "cryptoKeys": {
   "mykey2": {
-    "uri": "data:application/pgp-keys;base64,LS0tLS1CRUdJTiBSU0EgUFVC
-            TElDIEtFWS0tLS0tCk1JSUJDZ0tDQVFFQSt4R1ovd2N6OXVnRnBQMDdOc
-            3BvNlUxN2wwWWhGaUZweHhVNHBUazNMaWZ6OVIzenNJc3UKRVJ3dGE3K2
-            ZXSWZ4T28yMDhldHQvamhza2lWb2RTRXQzUUJHaDRYQmlweVdvcEt3Wjk
-            zSEhhRFZaQUFMaS8yQQoreFRCdFdkRW83WEdVdWpLRHZDMi9hWkt1a2Zq
-            cE9pVUk4QWhMQWZqbWxjRC9VWjFRUGgwbUhzZ2xSTkNtcEN3Cm13U1hBO
-            VZObWh6K1BpQitEbWw0V1duS1cvVkhvMnVqVFh4cTcrZWZNVTRIMmZueT
-            NTZTNLWU9zRlBGR1oxVE4KUVNZbEZ1U2hXckhQdGlMbVVkUG9QNkNWMm1
-            NTDF0aytsN0RJSXFYclFoTFVLREFDZU01cm9NeDBrTGhVV0I4UAorMHVq
-            MUNObE5ONEpSWmxDN3hGZnFpTWJGUlU5WjRONll3SURBUUFCCi0tLS0tR
-            U5EIFJTQSBQVUJMSUMgS0VZLS0tLS0K"
+    "uri": "data:application/pgp-keys;base64,LS0tLS1CRUdJTiBQR1AgUF
+            VCTElDIEtFWSBCTE9DSy0tLS0tCgp4bElFWmVFYWdCTUlLb1pJemowR
+            EFRY0NBd1QvdGVlMGtDVVd1dVp4RWViK2dVTCtiTWZvRlVpZzR2Zyt2
+            RitUCk04QU8ycGYxSFkyb1R2eFRyZkZ1dE1sZlhPZkd0NTgwbjF3M0g
+            rNE1vcTQ4UmR1N3pSdEtiMmh1SUVSdlpTQTgKYW1SdlpVQmxlR0Z0Y0
+            d4bExtTnZiVDdDWVFRVEV3Z0FDUVVDWmVFYWdBSWJBd0FLQ1JEY2EwS
+            TYxL0Rtd0JzQwpBUURWeDBldEk1c2g1TVhpZlFvVVJVRG80SVl5bXNw
+            eFc2Rnc5bEw1ZDFwa1VnRUE5dG0yZlpMRGUwYTUzTGpSCmdDYkNEek9
+            ucGV3QzJ2dXFUZStscGhHb0VjTT0KPXhLQWEKLS0tLS1FTkQgUEdQIF
+            BVQkxJQyBLRVkgQkxPQ0stLS0tLQo="
   }
 }
 </sourcecode>
@@ -2220,6 +2218,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
     "uri": "ldap://ldap.example/o=Example%20Tech,ou=Engineering",
     "pref": 1
   }
+}
 </sourcecode>
           </figure>
         </section>
@@ -2342,25 +2341,23 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <figure anchor="example-localizations-replace">
             <name>Example of Localizing a Top-Level Property</name>
             <sourcecode type="">
-{
-  "name": {
-    "components": [
-      { "kind": "title", "value": "Mr." },
-      { "kind": "given", "value": "Ivan" },
-      { "kind": "given2", "value": "Petrovich" },
-      { "kind": "surname", "value": "Vasiliev" }
-    ]
-  },
-  "localizations": {
-    "uk-Cyrl": {
-      "name": {
-        "components": [
-          { "kind": "title", "value": "г-н" },
-          { "kind": "given", "value": "Иван" },
-          { "kind": "given2", "value": "Петрович" },
-          { "kind": "surname", "value": "Васильев" }
-        ]
-      }
+"name": {
+  "components": [
+    { "kind": "title", "value": "Mr." },
+    { "kind": "given", "value": "Ivan" },
+    { "kind": "given2", "value": "Petrovich" },
+    { "kind": "surname", "value": "Vasiliev" }
+  ]
+},
+"localizations": {
+  "uk-Cyrl": {
+    "name": {
+      "components": [
+        { "kind": "title", "value": "пан" },
+        { "kind": "given", "value": "Іван" },
+        { "kind": "given2", "value": "Петрович" },
+        { "kind": "surname", "value": "Васильєв" }
+      ]
     }
   }
 }
@@ -2831,7 +2828,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         <t>IANA has created the "JSContact Version" registry. The purpose of this new registry is to define the allowed
           value range of JSContact major and minor version numbers.
         </t>
-        <t>The registry entries sort numerically in ascending order by the "Major Version" column, and entries with equal "Major Version" sort numerically in ascending order by the "Minor Version" column.</t>
+        <t>The registry entries sort numerically in ascending order by the "Major Version" column, and entries with equal "Major Version" sort numerically in ascending order by the "Highest Minor Version" column.</t>
         <t>The registry process is outlined in <xref target="iana-registry-policy"/>.
         </t>
         <section anchor="iana-version-registry-template" numbered="true" toc="include">
@@ -3146,7 +3143,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
               </tr>
               <tr>
                 <td>organizationId</td>
-                <td>String</td>
+                <td>Id</td>
                 <td>Title (<xref target="titles"/>)</td>
               </tr>
               <tr>
@@ -3192,7 +3189,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
               </tr>
               <tr>
                 <td>preferredLanguages</td>
-                <td>String[LanguagePref]</td>
+                <td>Id[LanguagePref]</td>
                 <td>Card (<xref target="preferredLanguages"/>)</td>
               </tr>
               <tr>
@@ -4971,6 +4968,132 @@ jsversion = 1*DIGIT "." 1*DIGIT
       </references>
       <references>
         <name>Informative References</name>
+        <reference anchor="Err8263" target="https://www.rfc-editor.org/errata/eid8263" quoteTitle="false">
+          <front>
+            <title>Erratum ID 8263</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err8264" target="https://www.rfc-editor.org/errata/eid8264" quoteTitle="false">
+          <front>
+            <title>Erratum ID 8264</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err8265" target="https://www.rfc-editor.org/errata/eid8265" quoteTitle="false">
+          <front>
+            <title>Erratum ID 8265</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err8266" target="https://www.rfc-editor.org/errata/eid8266" quoteTitle="false">
+          <front>
+            <title>Erratum ID 8266</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9320" target="https://www.rfc-editor.org/errata/eid9320" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9320</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9321" target="https://www.rfc-editor.org/errata/eid9321" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9321</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9322" target="https://www.rfc-editor.org/errata/eid9322" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9322</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9323" target="https://www.rfc-editor.org/errata/eid9323" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9323</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9324" target="https://www.rfc-editor.org/errata/eid9324" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9324</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9325" target="https://www.rfc-editor.org/errata/eid9325" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9325</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9326" target="https://www.rfc-editor.org/errata/eid9326" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9326</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9327" target="https://www.rfc-editor.org/errata/eid9327" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9327</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9328" target="https://www.rfc-editor.org/errata/eid9328" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9328</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
+        <reference anchor="Err9329" target="https://www.rfc-editor.org/errata/eid9329" quoteTitle="false">
+          <front>
+            <title>Erratum ID 9329</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
         <reference anchor="IPA" target="https://www.internationalphoneticalphabet.org/" quoteTitle="true">
           <front>
             <title>International Phonetic Alphabet</title>
@@ -5144,6 +5267,16 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <seriesInfo name="RFC" value="9499"/>
           <seriesInfo name="DOI" value="10.17487/RFC9499"/>
         </reference>
+        <reference anchor="RFC9553" target="https://www.rfc-editor.org/info/rfc9553" quoteTitle="true">
+          <front>
+            <title>JSContact: A JSON Representation of Contact Data</title>
+            <author fullname="R. Stepanek" initials="R." surname="Stepanek"/>
+            <author fullname="M. Loffredo" initials="M." surname="Loffredo"/>
+            <date month="May" year="2024"/>
+          </front>
+          <seriesInfo name="RFC" value="9553"/>
+          <seriesInfo name="DOI" value="10.17487/RFC9553"/>
+        </reference>
         <reference anchor="RFC9554" target="https://www.rfc-editor.org/info/rfc9554" quoteTitle="true">
           <front>
             <title>vCard Format Extensions for JSContact</title>
@@ -5211,5 +5344,25 @@ jsversion = 1*DIGIT "." 1*DIGIT
         </reference>
       </references>
     </references>
+    <section anchor="changes-from-rfc9553" numbered="true" toc="include">
+      <name>Changes from RFC 9553</name>
+      <t>This document obsoletes <xref target="RFC9553"/>.  It incorporates the
+      following verified errata that were reported for <xref target="RFC9553"/>:</t>
+      <ul>
+          <li>The example in <xref target="id"/> referred to the "photos" property instead of the "media" property <xref target="Err9324"/>.</li>
+          <li><xref target="example-full"/> now shows the full property within a Name object, consistent with the other examples of the Name object <xref target="Err8265"/>.</li>
+          <li>The explanation of <xref target="example-name-sortas"/> referred to a "middle" name component kind instead of "given2" and to two surnames instead of one <xref target="Err9329"/>.</li>
+          <li><xref target="example-name-phonetic"/> is now shown as a fragment of a Card object because it lacked mandatory Card properties <xref target="Err8263"/>.</li>
+          <li>The address in the text of <xref target="address"/> now matches the region "VA" in the example <xref target="Err9325"/>.</li>
+          <li>The definition of the phonetic property of the AddressComponent object in <xref target="addresscomponent"/> referred to a name component instead of an address component <xref target="Err9327"/>.</li>
+          <li>The district value in <xref target="example-address-th"/> had a leading space <xref target="Err9326"/>.</li>
+          <li><xref target="example-address-jp"/> used the country code "jp" instead of the language tag "ja" for Japanese <xref target="Err9321"/>.</li>
+          <li>The embedded key data in <xref target="example-cryptoKeys-embedded"/> is now an OpenPGP public key, as indicated by its "application/pgp-keys" media type <xref target="Err9323"/>.</li>
+          <li><xref target="example-directories"/> lacked a closing brace <xref target="Err8266"/>.</li>
+          <li><xref target="example-localizations-replace"/> is now shown as a fragment of a Card object, consistent with the other examples <xref target="Err8264"/>, and its Ukrainian localization now uses Ukrainian instead of Russian name forms <xref target="Err9322"/>.</li>
+          <li>The sort order of the "JSContact Version" registry in <xref target="iana-version-registry"/> referred to a nonexistent "Minor Version" column instead of the "Highest Minor Version" column <xref target="Err9328"/>.</li>
+          <li>The types of the organizationId and preferredLanguages properties in <xref target="iana-property-registry-contents"/> did not match their definitions <xref target="Err9320"/>.</li>
+      </ul>
+    </section>
   </back>
 </rfc>
