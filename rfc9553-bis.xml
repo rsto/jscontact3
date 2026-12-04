@@ -45,7 +45,10 @@
         appropriate. Two additional specifications define new vCard elements and how to convert between JSContact and
         vCard.
       </t>
-      <t>This document defines JSContact version "3.0" and obsoletes RFC 9553.</t>
+      <t>This document defines JSContact version "3.0" and obsoletes RFC 9553. Compared to RFC 9553,
+        email addresses may now be internationalized, the street name of an address may be combined with the street number, the
+        uid property is optional as in JSContact version "2.0" (RFC 9982), and the registry policy for reserved
+        properties is aligned with JSCalendar. All other changes apply errata and clarify existing definitions.</t>
     </abstract>
   </front>
   <middle>
