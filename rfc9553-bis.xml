@@ -45,7 +45,7 @@
         appropriate. Two additional specifications define new vCard elements and how to convert between JSContact and
         vCard.
       </t>
-      <t>This document obsoletes RFC 9553.</t>
+      <t>This document defines JSContact version "3.0" and obsoletes RFC 9553.</t>
     </abstract>
   </front>
   <middle>
@@ -756,6 +756,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <t>This specification defines JSContact version value "3.0" (<xref target="tab-iana-version-registry"/>).
             <xref target="changes-from-rfc9553"/> describes how it differs from versions "1.0"
             <xref target="RFC9553"/> and "2.0" <xref target="RFC9982"/>.
+            A Card that is valid according to version "1.0" or "2.0" is also valid according to version "3.0" if each
+            of its email addresses is a valid Mailbox as defined in <xref target="emails"/>.
           </t>
           <t>A Card that contains an email address (<xref target="emails"/>) with at least one non-ASCII character
             <bcp14>MUST</bcp14> have the version property value "3.0" or a later version that permits such an address.
