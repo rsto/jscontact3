@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-ietf-calext-rfc9553bis-00" obsoletes="9553, 9982" submissionType="IETF" consensus="true" category="std" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="true" tocDepth="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-loffredo-calext-jscontact-eai-02" obsoletes="9553, 9982" submissionType="IETF" consensus="true" category="std" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="true" tocDepth="3">
   <front>
     <title abbrev="JSContact">JSContact: A JSON Representation of Contact Data</title>
-    <seriesInfo name="Internet-Draft" value="draft-ietf-calext-rfc9553bis-00" stream="IETF"/>
+    <seriesInfo name="Internet-Draft" value="draft-loffredo-calext-jscontact-eai-02" stream="IETF"/>
     <author initials="R." surname="Stepanek" fullname="Robert Stepanek">
       <organization>Fastmail</organization>
       <address>
