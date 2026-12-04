@@ -45,6 +45,7 @@
         appropriate. Two additional specifications define new vCard elements and how to convert between JSContact and
         vCard.
       </t>
+      <t>This document obsoletes RFC 9553.</t>
     </abstract>
   </front>
   <middle>
@@ -82,6 +83,7 @@
         JSON is mostly a pragmatic choice: its widespread use makes JSContact easier to adopt, and the availability of
         production-ready JSON implementations eliminates a whole category of parser-related interoperability issues.
       </t>
+      <t>This document obsoletes <xref target="RFC9553"/>. <xref target="changes-from-rfc9553"/> lists the changes.</t>
       <section anchor="relation-to-vcard" numbered="true" toc="include">
         <name>Motivation and Relation to vCard, jCard, and xCard</name>
         <t>The vCard data format
@@ -328,8 +330,10 @@
               exist as values in the object being patched. If the last reference token is an array index, then a member
               at this index <bcp14>MUST</bcp14> already exist in the referenced array.
             </li>
-            <li>There <bcp14>MUST NOT</bcp14> be two patches in the PatchObject where the pointer of one is the prefix
-              of the pointer of the other, e.g., "addresses/1/city" and "addresses".
+            <li>There <bcp14>MUST NOT</bcp14> be two patches in the PatchObject where the sequence of reference tokens
+              of one pointer is a prefix of the sequence of reference tokens of the other pointer, e.g.,
+              "addresses/1/city" and "addresses". Reference tokens are compared in their entirety: for example,
+              "addresses/a1" and "addresses/a10" are not prefixes of each other.
             </li>
             <li>The value for the patch <bcp14>MUST</bcp14> be valid for the property being set (of the correct type and
               obeying any other applicable restrictions), or if null, the property <bcp14>MUST</bcp14> be optional.
@@ -347,8 +351,12 @@
           <t>A PatchObject does not define its own <xref target="prop-type">@type</xref> property. Instead, the @type
             property in a patch <bcp14>MUST</bcp14> be handled as any other patched property value.
           </t>
-          <t>Implementations <bcp14>MUST</bcp14> reject a PatchObject in its entirety if any of its patches are invalid.
-            Implementations <bcp14>MUST NOT</bcp14> apply partial patches.
+          <t>The object that results from applying all patches of a PatchObject <bcp14>MUST</bcp14> be valid according
+            to the definition of its type, including all requirements that relate the values of multiple properties to
+            each other.
+          </t>
+          <t>Implementations <bcp14>MUST</bcp14> reject a PatchObject in its entirety if any of its patches are invalid
+            or if the resulting object is invalid. Implementations <bcp14>MUST NOT</bcp14> apply partial patches.
           </t>
         </section>
         <section anchor="resource" numbered="true" toc="include">
@@ -415,7 +423,7 @@
           <dl spacing="normal" indent="3" newline="false">
             <dt>contexts: String[Boolean].</dt>
             <dd>
-              <t>The contexts in which to use the contact information. For example, someone might have distinct phone numbers for work and private contexts and may set the desired context on the respective phone number in the <xref target="phones"> phones </xref> property. </t>
+              <t>The contexts in which to use the contact information. The set is represented as an object, with each key being a context. The boolean value <bcp14>MUST</bcp14> be "true". For example, someone might have distinct phone numbers for work and private contexts and may set the desired context on the respective phone number in the <xref target="phones"> phones </xref> property. </t>
               <t>This section defines common contexts. Additional contexts may be defined in the properties or data
                 types that make use of this property. The <xref target="enumerated-values">enumerated
                 </xref> common context values are:
@@ -745,7 +753,13 @@ jsversion = 1*DIGIT "." 1*DIGIT
         </section>
         <section anchor="current-version" numbered="true" toc="include">
           <name>Current Version</name>
-          <t>This specification registers JSContact version value "1.0" (<xref target="tab-iana-version-registry"/>).
+          <t>This specification defines JSContact version value "3.0" (<xref target="tab-iana-version-registry"/>).
+            <xref target="changes-from-rfc9553"/> describes how it differs from versions "1.0"
+            <xref target="RFC9553"/> and "2.0" <xref target="RFC9982"/>.
+          </t>
+          <t>A Card that contains an email address (<xref target="emails"/>) with at least one non-ASCII character
+            <bcp14>MUST</bcp14> have the version property value "3.0" or a later version that permits such an address.
+            A Card that has the version property value "1.0" <bcp14>MUST</bcp14> have the uid property set.
           </t>
         </section>
       </section>
@@ -766,7 +780,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         <sourcecode name="" type="json">
 {
   "@type": "Card",
-  "version": "1.0",
+  "version": "3.0",
   "uid": "22B2C7DF-9120-4969-8460-05956FE6B065",
   "kind": "individual",
   "name": {
@@ -803,7 +817,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <figure anchor="example-version">
             <name>Example for the version Property</name>
             <sourcecode name="" type="json">
-"version": "1.0"
+"version": "3.0"
 </sourcecode>
           </figure>
         </section>
@@ -1021,13 +1035,17 @@ jsversion = 1*DIGIT "." 1*DIGIT
         <section anchor="uid" numbered="true" toc="include">
           <name>uid</name>
           <dl spacing="normal" indent="3" newline="false">
-            <dt>uid: String (mandatory).</dt>
+            <dt>uid: String (optional).</dt>
             <dd>
               <t>An identifier that associates the object as the same across different systems, address books,
                 and views. The value <bcp14>SHOULD</bcp14> be a URN <xref target="RFC8141"/>, but for compatibility with
                 <xref target="RFC6350"/>, it <bcp14>MAY</bcp14> also be a URI
                 <xref target="RFC3986"/>
                 or free-text value. The value of the URN <bcp14>SHOULD</bcp14> be in the "uuid" namespace <xref target="RFC9562"/>. <xref target="RFC9562"/> describes multiple versions of Universally Unique IDentifiers (UUIDs); UUID version 4 is <bcp14>RECOMMENDED</bcp14>.
+              </t>
+              <t>A Card without a uid property cannot be referred to as a group member in the
+                <xref target="members">members</xref> property or put in relation to another Card object in the
+                <xref target="relatedTo">relatedTo</xref> property.
               </t>
             </dd>
           </dl>
@@ -1558,7 +1576,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
             </dd>
             <dt>address: String (mandatory).</dt>
             <dd>
-              The email address. This <bcp14>MUST</bcp14> be an <em>addr-spec</em> value as defined in <xref target="RFC5322" section="3.4.1"/>.
+              The email address. This <bcp14>MUST</bcp14> be a valid "Mailbox" as defined in <xref target="RFC5321" section="4.1.2"/> and extended for internationalized email addresses as defined in <xref target="RFC6531" section="3.3"/>.
             </dd>
             <dt>contexts: String[Boolean] (optional).</dt>
             <dd>The contexts in which to use this email address. Also see <xref target="prop-contexts"/>.
@@ -2014,9 +2032,13 @@ jsversion = 1*DIGIT "." 1*DIGIT
                   <li>building: the building, tower, or condominium the address is located in.</li>
                   <li>number: the street number, e.g., "123". This value is not restricted to numeric values and can
                     include any value such as number ranges ("112-10"), grid style ("39.2 RD"), alphanumerics
-                    ("N6W23001"), or fractionals ("123 1/2").
+                    ("N6W23001"), or fractionals ("123 1/2"). In addresses without a street name, this is the house or
+                    building number (see <xref target="example-address-jp"/>).
                   </li>
-                  <li>name: the street name.</li>
+                  <li>name: the street name. Some implementations do not store the street name and number separately, in
+                    which case this component contains both the street name and number, e.g., "54321 Oak St". If so, an
+                    AddressComponent of kind "number" <bcp14>SHOULD NOT</bcp14> be set in addition.
+                  </li>
                   <li>block: the block name or number.</li>
                   <li>subdistrict: the subdistrict, ward, or other subunit of a district.</li>
                   <li>district: the district name.</li>
@@ -2133,6 +2155,9 @@ jsversion = 1*DIGIT "." 1*DIGIT
           </t>
           <ul bare="false" empty="false" indent="3" spacing="normal">
             <li>The @type property value <bcp14>MUST</bcp14> be "CryptoKey", if set.
+            </li>
+            <li>The kind property is optional. Its values are <xref target="enumerated-values">enumerated</xref>, but
+              no values are initially defined.
             </li>
           </ul>
           <t>The following example shows how to refer to an external cryptographic resource.</t>
@@ -2429,7 +2454,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
             <dd>An address associated with this anniversary, e.g., the place of birth or death.</dd>
           </dl>
           <t>A PartialDate object represents a complete or partial calendar date in the Gregorian calendar. It
-            represents a complete date, a year, a month in a year, or a day in a month. It has the following properties:
+            represents a complete date, a year, a month in a year, or a day in a month. At least one of the year, month,
+            or day properties <bcp14>MUST</bcp14> be set. It has the following properties:
           </t>
           <dl spacing="normal" indent="3" newline="false">
             <dt>@type: String.</dt>
@@ -2662,6 +2688,13 @@ jsversion = 1*DIGIT "." 1*DIGIT
     </section>
     <section anchor="iana-considerations" numbered="true" toc="include">
       <name>IANA Considerations</name>
+      <t>This document obsoletes <xref target="RFC9553"/>. IANA is requested to update all references to RFC 9553 in
+        the "application/jscontact+json" media type registration and in the registries of the "JSContact" registry
+        group to refer to this document, except for the entry of major version 1 in the "JSContact Version" registry.
+        In addition, IANA is requested to add the entry for major version 3 to the "JSContact Version" registry
+        (<xref target="iana-version-registry-contents"/>) and the subregistry for the kind property in the CryptoKey
+        context to the "JSContact Enum Values" registry (<xref target="iana-enum-registry-contents"/>).
+      </t>
       <section anchor="iana-media-type" numbered="true" toc="include">
         <name>Media Type Registration</name>
         <t>This document defines a media type for use with JSContact data formatted in JSON.</t>
@@ -2688,7 +2721,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <dt>Security considerations:</dt>
           <dd>See
             <xref target="security-considerations"/>
-            of RFC 9553.
+            of this document.
           </dd>
           <dt>Interoperability considerations:</dt>
           <dd>While JSContact is designed to avoid ambiguities as much as possible, when converting objects from other
@@ -2698,7 +2731,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
             two objects.
           </dd>
           <dt>Published specification:</dt>
-          <dd>RFC 9553</dd>
+          <dd>This document</dd>
           <dt>Applications that use this media type:</dt>
           <dd>Applications that currently make use of the text/vcard media type can use this as an alternative.</dd>
           <dt>Fragment identifier considerations:</dt>
@@ -2724,7 +2757,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <dt>Restrictions on usage:</dt>
           <dd>N/A</dd>
           <dt>Author:</dt>
-          <dd>See the "Authors' Addresses" section of RFC 9553.</dd>
+          <dd>See the "Authors' Addresses" section of this document.</dd>
           <dt>Change controller:</dt>
           <dd>IETF</dd>
         </dl>
@@ -2845,7 +2878,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         </section>
         <section anchor="iana-version-registry-contents" numbered="true" toc="include">
           <name>Initial Contents of the JSContact Version Registry</name>
-          <t>The following table lists the initial valid major and minor version number ranges.</t>
+          <t>The following table lists the valid major and minor version number ranges.</t>
           <table anchor="tab-iana-version-registry" align="center">
             <name>JSContact Version Registry</name>
             <thead>
@@ -2860,6 +2893,16 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 <td>1</td>
                 <td>0</td>
                 <td>RFC 9553</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>0</td>
+                <td>RFC 9982</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>0</td>
+                <td>This document</td>
               </tr>
             </tbody>
           </table>
@@ -2920,7 +2963,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <name>Initial Contents of the JSContact Properties Registry</name>
           <t>The following table lists the initial "common" usage entries of the "JSContact Properties" registry. For
             all properties, the Since Version is "1.0", the Until Version is not set, the Change Controller is "IETF",
-            and RFC section references are for RFC 9553.
+            and RFC section references are for this document.
           </t>
           <table anchor="tab-iana-property-registry" align="center">
             <name>JSContact Properties with "common" Usage</name>
@@ -3296,7 +3339,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
             </tbody>
           </table>
           <t>The following table lists the initial "reserved" usage entries of the "JSContact Properties" registry. For
-            this property, the Change Controller is "IETF", and the RFC section reference is for RFC 9553.
+            this property, the Change Controller is "IETF", and the RFC section reference is for this document.
           </t>
           <table anchor="tab-iana-reserved-property-registry" align="center">
             <name>JSContact Properties with "reserved" Usage</name>
@@ -3362,7 +3405,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <name>Initial Contents of the JSContact Types Registry</name>
           <t>The following table lists the initial "common" usage entries in the "JSContact Types" registry. For all of
             these types, the Since Version is "1.0", the Until Version is not set, the Change Controller is "IETF", and
-            RFC section references are for RFC 9553.
+            RFC section references are for this document.
           </t>
           <table anchor="tab-iana-type-registry-common" align="left">
             <name>JSContact Types with "common" Usage</name>
@@ -3592,7 +3635,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
             </tbody>
           </table>
           <t>The following table lists the initial "reserved" usage entry of the "JSContact Types" registry. For this
-            type, the version is "1.0", the Change Controller is "IETF", and the RFC section reference is for RFC 9553.
+            type, the version is "1.0", the Change Controller is "IETF", and the RFC section reference is for this document.
           </t>
           <table anchor="tab-iana-type-registry-reserved" align="left">
             <name>JSContact Types with "reserved" Usage</name>
@@ -3686,7 +3729,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         <section anchor="iana-enum-registry-contents" numbered="true" toc="include">
           <name>Initial Contents of the JSContact Enum Values Registry</name>
           <t>For all entries in each subregistry created in this section, the Since Version is "1.0", the Until Version
-            is not set, the Change Controller is "IETF", and RFC section references are for RFC 9553.
+            is not set, the Change Controller is "IETF", and RFC section references are for this document.
           </t>
           <dl spacing="compact" newline="false" indent="20">
             <dt>Property Name:</dt>
@@ -4155,6 +4198,16 @@ jsversion = 1*DIGIT "." 1*DIGIT
                 </tbody>
               </table>
             </dd>
+          </dl>
+          <dl spacing="compact" newline="false" indent="20">
+            <dt>Property Name:</dt>
+            <dd>kind</dd>
+            <dt>Context:</dt>
+            <dd>CryptoKey</dd>
+          </dl>
+          <dl spacing="compact" newline="false" indent="20">
+            <dt>Initial Contents:</dt>
+            <dd>none (<xref target="cryptoKeys"/>)</dd>
           </dl>
           <dl spacing="compact" newline="false" indent="20">
             <dt>Property Name:</dt>
@@ -4681,6 +4734,19 @@ jsversion = 1*DIGIT "." 1*DIGIT
           amplification vector for a denial-of-service attack.
         </t>
       </section>
+      <section anchor="email-addresses" numbered="true" toc="include">
+        <name>Email Addresses</name>
+        <t>The security considerations for email addresses in <xref target="RFC5321"/> and <xref target="RFC6531"/>
+          apply.
+        </t>
+        <t>Allowing non-ASCII characters in email addresses increases the risk that visually similar characters will be
+          mistaken for one another. This can be used to create an address that appears to a user to be another address.
+          User interfaces <bcp14>SHOULD</bcp14> make potentially deceptive characters or labels apparent and
+          <bcp14>SHOULD</bcp14> provide a way to inspect the exact address. Implementations <bcp14>MUST</bcp14> preserve
+          the complete address and <bcp14>MUST NOT</bcp14> use display similarity as evidence that two addresses
+          identify the same mailbox.
+        </t>
+      </section>
     </section>
   </middle>
   <back>
@@ -4688,6 +4754,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
       <name>References</name>
       <references>
         <name>Normative References</name>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.5321.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6531.xml"/>
         <reference anchor="IANA-TZ" target="https://www.iana.org/time-zones" quoteTitle="true">
           <front>
             <title>Time Zone Database</title>
@@ -4817,18 +4885,6 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <seriesInfo name="STD" value="68"/>
           <seriesInfo name="RFC" value="5234"/>
           <seriesInfo name="DOI" value="10.17487/RFC5234"/>
-        </reference>
-        <reference anchor="RFC5322" target="https://www.rfc-editor.org/info/rfc5322" quoteTitle="true">
-          <front>
-            <title>Internet Message Format</title>
-            <author fullname="P. Resnick" initials="P." role="editor" surname="Resnick"/>
-            <date month="October" year="2008"/>
-            <abstract>
-              <t>This document specifies the Internet Message Format (IMF), a syntax for text messages that are sent between computer users, within the framework of "electronic mail" messages. This specification is a revision of Request For Comments (RFC) 2822, which itself superseded Request For Comments (RFC) 822, "Standard for the Format of ARPA Internet Text Messages", updating it to reflect current practice and incorporating incremental changes that were specified in other RFCs. [STANDARDS-TRACK]</t>
-            </abstract>
-          </front>
-          <seriesInfo name="RFC" value="5322"/>
-          <seriesInfo name="DOI" value="10.17487/RFC5322"/>
         </reference>
         <reference anchor="RFC5646" target="https://www.rfc-editor.org/info/rfc5646" quoteTitle="true">
           <front>
@@ -5004,6 +5060,15 @@ jsversion = 1*DIGIT "." 1*DIGIT
           </front>
           <refcontent>RFC 9553</refcontent>
         </reference>
+        <reference anchor="Err8267" target="https://www.rfc-editor.org/errata/eid8267" quoteTitle="false">
+          <front>
+            <title>Erratum ID 8267</title>
+            <author>
+              <organization>RFC Errata</organization>
+            </author>
+          </front>
+          <refcontent>RFC 9553</refcontent>
+        </reference>
         <reference anchor="Err9320" target="https://www.rfc-editor.org/errata/eid9320" quoteTitle="false">
           <front>
             <title>Erratum ID 9320</title>
@@ -5162,6 +5227,18 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <seriesInfo name="RFC" value="3987"/>
           <seriesInfo name="DOI" value="10.17487/RFC3987"/>
         </reference>
+        <reference anchor="RFC5322" target="https://www.rfc-editor.org/info/rfc5322" quoteTitle="true">
+          <front>
+            <title>Internet Message Format</title>
+            <author fullname="P. Resnick" initials="P." role="editor" surname="Resnick"/>
+            <date month="October" year="2008"/>
+            <abstract>
+              <t>This document specifies the Internet Message Format (IMF), a syntax for text messages that are sent between computer users, within the framework of "electronic mail" messages. This specification is a revision of Request For Comments (RFC) 2822, which itself superseded Request For Comments (RFC) 822, "Standard for the Format of ARPA Internet Text Messages", updating it to reflect current practice and incorporating incremental changes that were specified in other RFCs. [STANDARDS-TRACK]</t>
+            </abstract>
+          </front>
+          <seriesInfo name="RFC" value="5322"/>
+          <seriesInfo name="DOI" value="10.17487/RFC5322"/>
+        </reference>
         <reference anchor="RFC6351" target="https://www.rfc-editor.org/info/rfc6351" quoteTitle="true">
           <front>
             <title>xCard: vCard XML Representation</title>
@@ -5277,6 +5354,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <seriesInfo name="RFC" value="9553"/>
           <seriesInfo name="DOI" value="10.17487/RFC9553"/>
         </reference>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml"/>
         <reference anchor="RFC9554" target="https://www.rfc-editor.org/info/rfc9554" quoteTitle="true">
           <front>
             <title>vCard Format Extensions for JSContact</title>
@@ -5346,8 +5424,40 @@ jsversion = 1*DIGIT "." 1*DIGIT
     </references>
     <section anchor="changes-from-rfc9553" numbered="true" toc="include">
       <name>Changes from RFC 9553</name>
-      <t>This document obsoletes <xref target="RFC9553"/>.  It incorporates the
-      following verified errata that were reported for <xref target="RFC9553"/>:</t>
+      <t>This document obsoletes <xref target="RFC9553"/>, which defined JSContact version "1.0". This document
+      defines version "3.0", which differs from version "1.0" as follows:</t>
+      <ul>
+        <li>The uid property of the Card object is optional (<xref target="uid"/>). <xref target="RFC9982"/>
+          made this change as JSContact version "2.0".</li>
+        <li>The address property of the EmailAddress object is a Mailbox as defined in <xref target="RFC5321"/> and
+          <xref target="RFC6531"/>, rather than an addr-spec as defined in <xref target="RFC5322"/>
+          (<xref target="emails"/>). This permits internationalized email addresses, but no longer permits comments,
+          folding white space, obsolete syntax, and domains that are neither domain names nor address literals.
+          Almost all email addresses in practice are valid Mailbox values, so existing data does not need to be
+          migrated.</li>
+      </ul>
+      <t>In addition, this document clarifies or corrects the following definitions:</t>
+      <ul>
+        <li>The "name" AddressComponent kind may contain both the street name and number, and the "number" kind
+          also denotes the house or building number in addresses without a street name
+          (<xref target="addresscomponent"/>). Splitting a combined street value into its name and number can be
+          ambiguous, and some implementations, such as those converting from vCard <xref target="RFC9555"/>,
+          already store both in the "name" component.</li>
+        <li>The kind property of the CryptoKey object is enumerated, but no values are defined
+          (<xref target="cryptoKeys"/>). <xref target="RFC9553"/> did not define any values, which left
+          implementations without any value they were allowed to set <xref target="Err8267"/>. The erratum proposed
+          the values "link" and "embed", which this document does not adopt: whether the key data is embedded or
+          linked is already evident from the uri property value. Implementations can set
+          <xref target="vendor-specific-values">vendor-specific values</xref>, and new values can be registered.</li>
+        <li>The boolean values of the contexts property must be "true", as for all other properties
+          of type String[Boolean] (<xref target="prop-contexts"/>).</li>
+        <li>At least one of the year, month, or day properties of a PartialDate object must be set
+          (<xref target="anniversaries"/>).</li>
+        <li>The pointers of a PatchObject are compared by their reference tokens, and the object that results from
+          applying a PatchObject must be valid (<xref target="patchobject"/>).</li>
+      </ul>
+      <t>This document also incorporates the following verified errata that were reported for
+      <xref target="RFC9553"/>:</t>
       <ul>
           <li>The example in <xref target="id"/> referred to the "photos" property instead of the "media" property <xref target="Err9324"/>.</li>
           <li><xref target="example-full"/> now shows the full property within a Name object, consistent with the other examples of the Name object <xref target="Err8265"/>.</li>
