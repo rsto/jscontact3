@@ -2458,8 +2458,9 @@ jsversion = 1*DIGIT "." 1*DIGIT
             <dd>An address associated with this anniversary, e.g., the place of birth or death.</dd>
           </dl>
           <t>A PartialDate object represents a complete or partial calendar date in the Gregorian calendar. It
-            represents a complete date, a year, a month in a year, or a day in a month. At least one of the year, month,
-            or day properties <bcp14>MUST</bcp14> be set. It has the following properties:
+            represents either a complete date (year, month, and day are set), a year (only year is set), a month in a
+            year (only year and month are set), or a day in a month (only month and day are set). The year, month, and
+            day properties <bcp14>MUST NOT</bcp14> be set in any other combination. It has the following properties:
           </t>
           <dl spacing="normal" indent="3" newline="false">
             <dt>@type: String.</dt>
@@ -5453,8 +5454,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <xref target="vendor-specific-values">vendor-specific values</xref>, and new values can be registered.</li>
         <li>The boolean values of the contexts property must be "true", as for all other properties
           of type String[Boolean] (<xref target="prop-contexts"/>).</li>
-        <li>At least one of the year, month, or day properties of a PartialDate object must be set
-          (<xref target="anniversaries"/>).</li>
+        <li>The allowed combinations of the year, month, and day properties of a PartialDate object are stated
+          explicitly, so that a PartialDate always represents a date (<xref target="anniversaries"/>).</li>
         <li>The pointers of a PatchObject are compared by their reference tokens, and the object that results from
           applying a PatchObject must be valid (<xref target="patchobject"/>).</li>
       </ul>
