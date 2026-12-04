@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-ietf-calext-rfc9553bis-00" obsoletes="9553" submissionType="IETF" consensus="true" category="std" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="true" tocDepth="3">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" ipr="trust200902" docName="draft-ietf-calext-rfc9553bis-00" obsoletes="9553, 9982" submissionType="IETF" consensus="true" category="std" xml:lang="en" tocInclude="true" symRefs="true" sortRefs="true" tocDepth="3">
   <front>
     <title abbrev="JSContact">JSContact: A JSON Representation of Contact Data</title>
     <seriesInfo name="Internet-Draft" value="draft-ietf-calext-rfc9553bis-00" stream="IETF"/>
@@ -45,7 +45,7 @@
         appropriate. Two additional specifications define new vCard elements and how to convert between JSContact and
         vCard.
       </t>
-      <t>This document defines JSContact version "3.0" and obsoletes RFC 9553. Compared to RFC 9553,
+      <t>This document defines JSContact version "3.0" and obsoletes RFC 9553 and RFC 9982. Compared to RFC 9553,
         email addresses may now be internationalized, the street name of an address may be combined with the street number, the
         uid property is optional as in JSContact version "2.0" (RFC 9982), and the registry policy for reserved
         properties is aligned with JSCalendar. All other changes apply errata and clarify existing definitions.</t>
@@ -86,7 +86,7 @@
         JSON is mostly a pragmatic choice: its widespread use makes JSContact easier to adopt, and the availability of
         production-ready JSON implementations eliminates a whole category of parser-related interoperability issues.
       </t>
-      <t>This document obsoletes <xref target="RFC9553"/>. <xref target="changes-from-rfc9553"/> lists the changes.</t>
+      <t>This document obsoletes <xref target="RFC9553"/> and <xref target="RFC9982"/>. <xref target="changes-from-rfc9553"/> lists the changes.</t>
       <section anchor="relation-to-vcard" numbered="true" toc="include">
         <name>Motivation and Relation to vCard, jCard, and xCard</name>
         <t>The vCard data format
@@ -2692,9 +2692,10 @@ jsversion = 1*DIGIT "." 1*DIGIT
     </section>
     <section anchor="iana-considerations" numbered="true" toc="include">
       <name>IANA Considerations</name>
-      <t>This document obsoletes <xref target="RFC9553"/>. IANA is requested to update all references to RFC 9553 in
-        the "application/jscontact+json" media type registration and in the registries of the "JSContact" registry
-        group to refer to this document, except for the entry of major version 1 in the "JSContact Version" registry.
+      <t>This document obsoletes <xref target="RFC9553"/> and <xref target="RFC9982"/>. IANA is requested to update
+        all references to RFC 9553 and RFC 9982 in the "application/jscontact+json" media type registration and in the
+        registries of the "JSContact" registry group to refer to this document, except for the entries of major
+        versions 1 and 2 in the "JSContact Version" registry.
         In addition, IANA is requested to add the entry for major version 3 to the "JSContact Version" registry
         (<xref target="iana-version-registry-contents"/>) and the subregistry for the kind property in the CryptoKey
         context to the "JSContact Enum Values" registry (<xref target="iana-enum-registry-contents"/>).
@@ -5351,6 +5352,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <seriesInfo name="DOI" value="10.17487/RFC9553"/>
         </reference>
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml"/>
+        <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-rfc9555bis.xml"/>
         <reference anchor="RFC9554" target="https://www.rfc-editor.org/info/rfc9554" quoteTitle="true">
           <front>
             <title>vCard Format Extensions for JSContact</title>
@@ -5424,7 +5426,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
       defines version "3.0", which differs from version "1.0" as follows:</t>
       <ul>
         <li>The uid property of the Card object is optional (<xref target="uid"/>). <xref target="RFC9982"/>
-          made this change as JSContact version "2.0".</li>
+          made this change as JSContact version "2.0". This document also obsoletes <xref target="RFC9982"/>; its
+          updates to <xref target="RFC9555"/> are incorporated in <xref target="I-D.ietf-calext-rfc9555bis"/>.</li>
         <li>The address property of the EmailAddress object is a Mailbox as defined in <xref target="RFC5321"/> and
           <xref target="RFC6531"/>, rather than an addr-spec as defined in <xref target="RFC5322"/>
           (<xref target="emails"/>). This permits internationalized email addresses, but no longer permits comments,
