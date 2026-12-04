@@ -597,9 +597,8 @@
         </section>
         <section anchor="reserved-properties" numbered="true" toc="include">
           <name>Reserved Properties</name>
-          <t>IANA-registered properties can be reserved (<xref target="iana-registry-policy"/>).  Implementations <bcp14>MUST NOT</bcp14> set properties having a reserved name in JSContact
-            objects for which this property is reserved or all objects if the property context in the registry is "not applicable".
-            Reserved properties have no type, and their type signature is "not applicable".  Any JSContact object including a property that is reserved in context of this object <bcp14>MUST</bcp14> be considered invalid.</t>
+          <t>IANA-registered properties can be reserved (<xref target="iana-registry-policy"/>). A property may be reserved for a protocol or extension that defines the property for its own use, or it may be reserved without any such use, for example to allow a future specification to define it for common use. In the registry, a reserved property either has a property type, or its property type is "not applicable", such as when a property name is reserved for future use without a definition.</t>
+          <t>Implementations <bcp14>MUST NOT</bcp14> set a reserved property, unless they implement the protocol or extension for which the property is reserved and set the property as defined there. All other implementations <bcp14>MUST</bcp14> handle reserved properties in JSContact data as <xref target="unknown-properties">unknown properties</xref>.</t>
           <t>This document reserves one property as described below.</t>
           <section anchor="prop-extra" numbered="true" toc="exclude">
             <name>extra</name>
@@ -2789,10 +2788,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         <ul bare="false" empty="false" indent="3" spacing="normal">
           <li>A "common" usage denotes an item with shared semantics and syntax across systems. Up-to-date systems <bcp14>MUST</bcp14> expect such items to occur in JSContact data.
           </li>
-          <li>A "reserved" usage reserves an item in the registry without assigning semantics to avoid name collisions
-            with future extensions or protocol use. Implementations <bcp14>MUST NOT</bcp14> expect or add items with
-            such names outside the protocols or extensions that use them; otherwise, any such JSContact data is invalid.
-          </li>
+          <li>A "reserved" usage reserves a name in the registry without assigning it semantics for common use. This avoids name collisions with protocols or extensions that define the item for their own use, and allows a later specification to define the item for common use. Implementations <bcp14>MUST NOT</bcp14> set a reserved item, unless they implement the protocol or extension for which the item is reserved; all other implementations handle reserved properties as unknown properties (see <xref target="reserved-properties"/>).</li>
           <li>An "obsolete" usage denotes an item that is no longer expected to be added by up-to-date systems. A new
             assignment has probably been defined, covering the obsolete item's semantics. Implementations <bcp14>MUST</bcp14> expect such items to occur in JSContact data up to the "Until Version" registry field, inclusively.
             They <bcp14>MUST NOT</bcp14> add such items for any version after which the item was obsoleted; otherwise,
@@ -2928,13 +2924,8 @@ jsversion = 1*DIGIT "." 1*DIGIT
               object types listed in the "Property Context" field of this registration. Other object types <bcp14>MAY</bcp14> have already registered a different property with the same name; however, the same name <bcp14>MUST</bcp14> only be used when the semantics are analogous.
             </dd>
             <dt>Property Type:</dt>
-            <dd>For properties with intended usage other than "reserved", this
-            is the type of this property, using type signatures as specified
-            in <xref target="type-signatures"/>. The property
-            type <bcp14>MUST</bcp14> be registered in the "JSContact Types"
-            registry. For reserved property names, the value <bcp14>MUST</bcp14> be the
-            verbatim string "not applicable".
-            </dd>
+            <dd>This is the type of this property, using type signatures, as specified in <xref target="type-signatures"/>.
+        The property type is registered in the "JSContact Types" registry. For a "reserved" property name, the property type can also be "not applicable" (see <xref target="reserved-properties"/>).</dd>
             <dt>Property Context:</dt>
             <dd>A comma-separated list of JSContact object types (<xref target="iana-type-registry-contents"/>) that
               contain the property. For reserved property names, the value <bcp14>MAY</bcp14> be the verbatim string "not applicable".
@@ -5437,6 +5428,9 @@ jsversion = 1*DIGIT "." 1*DIGIT
           folding white space, obsolete syntax, and domains that are neither domain names nor address literals.
           Almost all email addresses in practice are valid Mailbox values, so existing data does not need to be
           migrated.</li>
+        <li>Implementations handle reserved properties as unknown properties, rather than considering a JSContact
+          object that contains them invalid, and a reserved property may have a property type
+          (<xref target="reserved-properties"/>).</li>
       </ul>
       <t>In addition, this document clarifies or corrects the following definitions:</t>
       <ul>
